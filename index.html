@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff2f8">
+<title>PokéStudy ♡</title>
+<style>
+:root{--bg:#fff3f8;--ink:#60485e;--muted:#a78da2;--pink:#e69abd;--pink2:#f9dce9;--lav:#eee8ff;--blue:#e2f4fa;--mint:#e4f5eb;--gold:#fff0c9;--line:#f1dfeb;--shadow:0 14px 38px #96627f18}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:radial-gradient(circle at 5% 4%,#ffe0ee 0,transparent 27%),radial-gradient(circle at 96% 10%,#e8e1ff 0,transparent 25%),radial-gradient(circle at 80% 95%,#e2f5f2 0,transparent 25%),var(--bg)}.wrap{max-width:1050px;margin:auto;padding:25px 17px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{font-size:27px;font-weight:1000;letter-spacing:-1px;color:#ad6792}.sub{font-size:12px;color:var(--muted);margin-top:3px}.pill{border:1px solid #efd8e7;background:#fff9fc;border-radius:30px;padding:8px 13px;font-size:11px;color:#a66589;letter-spacing:.7px;font-weight:900}.layout{display:grid;grid-template-columns:1.25fr .85fr;gap:16px}.card{background:#ffffffdf;border:1px solid #fff;box-shadow:var(--shadow);border-radius:25px;padding:20px}.timer-card{text-align:center;background:linear-gradient(145deg,#fff 0%,#fff0f6 100%);overflow:hidden}.eyebrow{font-size:11px;letter-spacing:2px;color:#b58ba3;font-weight:900}.timer{font-size:clamp(75px,12vw,112px);line-height:1.14;font-weight:1000;letter-spacing:-5px;color:#a96d91;margin:12px 0 2px;font-variant-numeric:tabular-nums}.timer-label{font-size:12px;color:#b58ba3;letter-spacing:1px}.track{height:10px;border-radius:20px;background:#f7dce9;margin:21px 2px 17px;overflow:hidden}.progress{height:100%;width:0;background:linear-gradient(90deg,#efa6c7,#b7a5ed,#9bd6d1);border-radius:20px;transition:width .25s}.controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:15px;padding:12px 18px;font-weight:900;font-size:13px;cursor:pointer;transition:.15s;font-family:inherit}.btn:hover{transform:translateY(-1px);filter:brightness(.98)}.primary{background:#d88eb2;color:white;box-shadow:0 6px 14px #d88eb244}.soft{background:#f6e8ef;color:#986783}.outline{background:#fff;border:1px solid #eedce6;color:#986783}.finish{background:#e8e3fa;color:#8071a9}.hint{font-size:11px;color:#a58a9b;line-height:1.5}.settings{display:grid;gap:15px}.field{display:flex;flex-direction:column;gap:7px;text-align:left}.field label,.section-title{font-size:13px;font-weight:900;color:#85677b}.select,input{width:100%;border:1px solid #efdfE8;border-radius:13px;background:#fffafd;padding:11px 12px;color:var(--ink);font:inherit;outline:none}.select:focus,input:focus{border-color:#d99bbb}.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.preset{border:1px solid #f0dce7;border-radius:12px;background:#fff9fc;color:#986783;padding:10px 4px;font-weight:900;cursor:pointer}.preset.active{background:#f5dfeb;border-color:#d99bbb;color:#995f80}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{padding:14px;border-radius:19px}.stat:nth-child(1){background:var(--lav)}.stat:nth-child(2){background:var(--blue)}.stat:nth-child(3){background:var(--gold)}.num{font-size:27px;font-weight:1000}.stat small{display:block;color:#8e7eaa;font-weight:800;margin-top:3px;font-size:11px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.history{margin-top:14px}.history-list{display:grid;gap:8px}.session{display:flex;align-items:center;justify-content:space-between;background:#fff8fb;border:1px solid #f6eaf0;border-radius:14px;padding:11px 12px;gap:10px}.session strong{font-size:13px}.session small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.duration{font-weight:900;color:#a66d91;font-size:12px;white-space:nowrap}.empty{text-align:center;color:#b49aaa;font-size:13px;padding:20px 8px}.music{margin-top:13px;background:linear-gradient(140deg,#f3efff,#fff7fb)}.music-row{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}.music-option{border:1px solid #e4dff3;background:#fff9ff;color:#8878a9;border-radius:13px;padding:9px 11px;font-weight:800;cursor:pointer}.music-option.active{background:#e7e0fb;border-color:#b7a9e2}.add-row{display:flex;gap:7px}.add-row input{min-width:0}.tiny{padding:9px 12px}.right-col{display:flex;flex-direction:column;gap:0}.companion{display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,#fff1c9,#fff9e9);border:1px solid #fff;padding:13px;border-radius:19px;margin-top:14px;text-align:left}.mon-img{width:86px;height:86px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 5px 4px #9c779533)}.companion-name{font-size:17px;font-weight:1000;color:#9d6b48}.xpbar{height:8px;background:#f2dfbb;border-radius:20px;overflow:hidden;margin:7px 0 4px}.xpfill{height:100%;width:0;background:linear-gradient(90deg,#f2bf68,#e99e9d);border-radius:20px}.mon-pick{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.mon-choice{border:1px solid #eadde9;background:#fff9fc;border-radius:12px;padding:6px 9px;cursor:pointer;font-size:12px;color:#8d6b85;font-weight:800}.mon-choice.active{background:#f8e1ed;border-color:#d795b6}.badge-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.achievement{font-size:11px;font-weight:900;background:#f0eaff;color:#8272a9;border-radius:20px;padding:7px 10px}.footer{text-align:center;color:#b28ca2;font-size:11px;margin-top:22px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#76576b;color:white;padding:11px 17px;border-radius:30px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:5}.toast.show{opacity:1}.starter-overlay{position:fixed;inset:0;background:#60485e88;backdrop-filter:blur(7px);display:none;place-items:center;padding:18px;z-index:20}.starter-overlay.open{display:grid}.starter-panel{width:min(720px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#fffafd,#f7f0ff);border:1px solid #fff;border-radius:28px;padding:22px;box-shadow:0 24px 80px #55354b55;text-align:center}.starter-filters{display:flex;gap:7px;overflow-x:auto;padding:3px 1px 8px;margin-top:14px}.starter-filter{white-space:nowrap;border:1px solid #eaddea;background:#fff;color:#8d6b85;border-radius:20px;padding:8px 12px;font:800 11px inherit;cursor:pointer}.starter-filter.active{background:#f5dfeb;border-color:#d795b6;color:#995f80}.starter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 17px}.starter-option{border:2px solid #f0dfeb;border-radius:18px;background:#fff;padding:12px 8px;color:#755b70;cursor:pointer;font:inherit;transition:.15s}.starter-option:hover,.starter-option.selected{border-color:#d58db4;background:#fff0f7;transform:translateY(-2px)}.starter-option img{width:90px;height:90px;object-fit:contain;display:block;margin:auto}.starter-option .region{display:block;color:#b49aaa;font-size:10px;margin-top:3px}.starter-option strong{display:block;font-size:14px}.starter-option small{display:block;color:#a58a9b;font-size:11px;margin-top:4px}.starter-confirm{min-width:210px}.starter-change{margin-top:10px}.sound-note{margin-top:7px}
+
+/* Poké Ball throw + capture sequence */
+.wild-stage{isolation:isolate}
+.throw-ball{position:absolute;z-index:5;left:calc(50% - 22px);bottom:-58px;width:44px;height:44px;border:3px solid #514b60;border-radius:50%;background:linear-gradient(to bottom,#f04c68 0 46%,#514b60 46% 54%,#fff 54% 100%);box-shadow:0 4px 9px #54405a55;opacity:0;transform:translate(0,0) rotate(0deg);pointer-events:none}
+.throw-ball:before{content:"";position:absolute;left:0;right:0;top:18px;height:4px;background:#514b60}
+.throw-ball:after{content:"";position:absolute;left:15px;top:15px;width:9px;height:9px;border:3px solid #514b60;background:#fff;border-radius:50%;z-index:2}
+.throw-ball span{position:absolute;inset:7px;border-radius:50%;background:linear-gradient(135deg,#ffffff55,transparent 55%);z-index:1}
+.throw-ball.fly{opacity:1;animation:ballFly .58s cubic-bezier(.2,.75,.3,1) forwards}
+.throw-ball.hit{opacity:1;bottom:83px;animation:ballHit .22s ease-out forwards}
+.throw-ball.shake{opacity:1;bottom:83px;animation:ballShake .48s ease-in-out 3}
+.throw-ball.caught{opacity:1;bottom:83px;animation:ballCaught .55s ease forwards}
+.throw-ball.escape{opacity:1;bottom:83px;animation:ballEscape .55s ease forwards}
+.capture-flash{position:absolute;z-index:4;left:50%;top:42%;transform:translate(-50%,-50%) scale(.2);font-size:40px;opacity:0;pointer-events:none}
+.capture-flash.show{animation:captureFlash .65s ease-out forwards}
+.wild-stage.captured #wildImage{animation:capturedShrink .65s ease forwards}
+.wild-stage.break-free #wildImage{animation:breakFree .55s ease}
+@keyframes ballFly{0%{bottom:-58px;transform:translate(0,0) rotate(0) scale(.8)}70%{opacity:1}100%{bottom:83px;transform:translate(0,0) rotate(420deg) scale(1)}}
+@keyframes ballHit{0%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes ballShake{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-9px) rotate(-18deg)}40%{transform:translateX(9px) rotate(18deg)}60%{transform:translateX(-7px) rotate(-13deg)}80%{transform:translateX(7px) rotate(13deg)}}
+@keyframes ballCaught{0%{transform:scale(1)}45%{transform:scale(1.16);box-shadow:0 0 0 13px #fff7,0 0 28px #f5c7e5}100%{transform:scale(.85);box-shadow:0 0 0 0 transparent}}
+@keyframes ballEscape{0%{transform:scale(1)}35%{transform:translateY(-12px) scale(1.1)}100%{transform:translateY(115px) scale(.7);opacity:0}}
+@keyframes captureFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
+@keyframes capturedShrink{0%{opacity:1;transform:scale(1)}55%{opacity:.85;transform:scale(.3)}100%{opacity:0;transform:scale(.05)}}
+@keyframes breakFree{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+
+.difficulty-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:9px auto 0}
+.difficulty-row span{display:inline-flex;padding:6px 10px;border-radius:15px;background:#f7eff8;color:#94728f;font-size:10px;font-weight:900}
+.difficulty-row span.legendary{background:#fff0cf;color:#a7772e}
+
+.encounter-panel{max-width:520px}.wild-stage{position:relative;margin:14px auto 5px;width:min(260px,70vw);height:220px;border-radius:26px;background:radial-gradient(circle at 50% 45%,#fff 0,#fff5fb 48%,#e9e3ff 100%);display:grid;place-items:center;overflow:hidden}.wild-stage:before{content:"";position:absolute;bottom:25px;width:180px;height:24px;border-radius:50%;background:#b5a4c944;filter:blur(8px)}.wild-stage img{position:relative;z-index:1;width:190px;height:190px;object-fit:contain;filter:drop-shadow(0 9px 8px #846b8833);animation:wildBob 2.4s ease-in-out infinite}.wild-stars{position:absolute;top:15px;color:#d5a4c7;letter-spacing:5px}.wild-name{font-size:25px;font-weight:1000;color:#9e6c91}.ball-count{display:inline-block;margin-top:10px;padding:8px 13px;background:#fff0f5;border-radius:20px;color:#a66589;font-size:12px;font-weight:900}.dex-panel{width:min(850px,100%)}.dex-panel input{margin:12px 0 4px}.dex-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-height:48vh;overflow:auto;padding:3px;margin:10px 0 16px}.dex-entry{border:1px solid #f0dfeb;border-radius:15px;background:#fff;padding:9px 5px;color:#755b70;text-align:center;min-width:0}.dex-entry img{width:76px;height:76px;object-fit:contain;display:block;margin:auto}.dex-entry strong{font-size:11px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dex-entry small{font-size:10px;color:#b49aaa}.dex-entry.unknown{background:#faf7fa;color:#c3b6c1}.dex-entry.unknown img{filter:grayscale(1);opacity:.12}.dex-entry.caught{border-color:#d8c7ef;background:#fcfaff}.dex-entry .dex-state{display:block;font-size:9px;font-weight:900;color:#a77b9a;margin-top:3px}.dex-empty{grid-column:1/-1}.encounter-panel .hint{line-height:1.5}@keyframes wildBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:520px){.wild-stage{height:205px}.throw-ball{width:40px;height:40px;left:calc(50% - 20px)}.starter-grid{grid-template-columns:repeat(2,1fr)}.dex-grid{grid-template-columns:repeat(3,1fr)}.starter-panel{padding:17px}.starter-option img{width:78px;height:78px}}@media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{padding:19px 12px 35px}.card{padding:17px}.timer{letter-spacing:-3px}.stats{gap:7px}.stat{padding:11px}.right-col{display:grid;grid-template-columns:1fr 1fr;gap:11px}.right-col .music{grid-column:1/-1;margin-top:0}.right-col .companion-card{grid-column:1/-1}.right-col .settings{grid-column:1/-1}}
+
+.ball-select{border:1px solid #e8c8dc;background:#fffafd;color:#865575;border-radius:14px;padding:9px 12px;font:inherit;font-weight:700;max-width:190px;outline:none}
+.ball-select:focus{box-shadow:0 0 0 3px #f3d9e8}
+
+.welcome-panel{max-width:590px}.welcome-steps{display:grid;grid-template-columns:1fr 1fr;gap:9px;text-align:left;margin:18px 0}
+.welcome-steps div{background:#fff7fb;border:1px solid #f2e2ec;border-radius:15px;padding:12px}
+.welcome-steps strong{display:block;color:#936b89;font-size:13px;margin-bottom:5px}
+.welcome-steps span{display:block;color:#a58a9b;font-size:11px;line-height:1.5}
+.achievement.locked{background:#f5f1f4;color:#b7aab4;border:1px dashed #e5dce3}
+@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}.top>div:last-child{width:100%;justify-content:flex-start!important}.welcome-steps{grid-template-columns:1fr}.welcome-panel{padding:18px}.section-head{align-items:flex-start;gap:8px;flex-wrap:wrap}.section-head>div:last-child{justify-content:flex-start}.btn{min-height:42px}.timer{font-size:clamp(66px,18vw,90px)}.right-col{display:flex}}
+
+/* Mobile-first finishing pass: comfortable controls, no sideways scrolling, and stacked panels. */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+button,select,input{font:inherit}
+button,.btn,select{touch-action:manipulation}
+button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dca8cb;outline-offset:2px}
+img{max-width:100%}
+@media(max-width:760px){
+  .wrap{width:100%;max-width:100%;padding:16px 12px calc(30px + env(safe-area-inset-bottom))}
+  .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  .left-col,.right-col,.card{min-width:0;width:100%}
+  .right-col{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+  .right-col>*{min-width:0}
+  .timer-card,.timer-wrap,.timer-area{min-width:0;max-width:100%}
+  .timer{max-width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{min-width:0}
+  .section-head{min-width:0}
+  .history-list,.dex-grid,.starter-grid{min-width:0}
+  .music,.settings,.companion-card{min-width:0}
+  .card{overflow:hidden}
+}
+@media(max-width:520px){
+  .top{gap:9px;margin-bottom:14px}
+  .top>div:last-child{display:flex;flex-wrap:wrap;gap:7px}
+  .brand{font-size:25px}
+  .right-col{display:flex;flex-direction:column;gap:12px}
+  .right-col>*{width:100%;min-width:0}
+  .card{padding:15px;border-radius:19px}
+  .timer{font-size:clamp(58px,17vw,82px);letter-spacing:-2.5px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:10px 8px}
+  .btn,button{min-height:44px}
+  .btn{padding:10px 13px}
+  select,input{min-height:44px;max-width:100%}
+  .ball-select{width:100%;max-width:none}
+  .section-head>div:last-child{width:100%;display:flex;flex-wrap:wrap}
+  .dex-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .starter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .starter-option{min-width:0}
+  .starter-option img{max-width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+  .wild-stage{height:190px;max-width:100%;overflow:hidden}
+  .throw-ball{max-width:42px;max-height:42px}
+  .welcome-panel,.starter-panel{width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow-y:auto}
+  .welcome-steps{grid-template-columns:1fr}
+  .history-list{overflow-wrap:anywhere}
+  .music-controls,.control-row{flex-wrap:wrap}
+}
+@media(max-width:380px){
+  .wrap{padding-left:9px;padding-right:9px}
+  .card{padding:13px}
+  .timer{font-size:clamp(52px,16vw,66px);letter-spacing:-2px}
+  .dex-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pill{padding:7px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+</style></head>
+<body>
+<div class="starter-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+ <div class="starter-panel welcome-panel">
+  <div class="eyebrow">WELCOME TO YOUR LITTLE STUDY ADVENTURE</div><div style="font-size:42px;margin:8px 0">🌷 ✨ 🎒</div>
+  <h1 id="welcomeTitle" style="color:#ad6792;margin:8px 0">Welcome to PokéStudy!</h1>
+  <p class="hint" style="max-width:480px;margin:0 auto 15px">A cosy place to focus, grow your XP, and meet Pokémon along the way. No pressure. Every little session counts.</p>
+  <div class="welcome-steps">
+   <div><strong>⏱ Study</strong><span>Choose a subject and timer. Finish a session to earn XP and a Poké Ball.</span></div>
+   <div><strong>🌟 Encounter</strong><span>A wild Pokémon may appear. Your subject nudges the odds, but every Pokémon can appear.</span></div>
+   <div><strong>🎯 Catch</strong><span>Choose a ball, try your luck, and add new friends to your Pokédex.</span></div>
+   <div><strong>💾 Your save</strong><span>Your progress stays in this browser. Export a backup any time to keep a copy.</span></div>
+  </div>
+  <button class="btn primary starter-confirm" id="welcomeStart">Let's begin ♡</button>
+  <p class="hint" style="margin:11px 0 0">Fan-made, unofficial, and made for your focus journey.</p>
+ </div>
+</div>
+<div class="starter-overlay" id="encounterOverlay" role="dialog" aria-modal="true" aria-labelledby="encounterTitle">
+ <div class="starter-panel encounter-panel">
+  <div class="eyebrow">A LITTLE SURPRISE AFTER YOUR STUDY SESSION</div>
+  <h1 id="encounterTitle" style="color:#ad6792;margin:8px 0 5px">A wild Pokémon appeared!</h1>
+  <p class="hint" id="encounterContext">Your study adventure attracted a visitor.</p>
+  <div class="wild-stage" id="wildStage"><img id="wildImage" alt="Wild Pokémon" src=""><div class="wild-stars">✦　✧　✦</div><div class="throw-ball" id="throwBallSprite" aria-hidden="true"><span></span></div><div class="capture-flash" id="captureFlash" aria-hidden="true">✨</div></div>
+  <div class="wild-name" id="wildName">Eevee</div><div class="hint" id="wildMeta">Normal type · Kanto</div>
+  <div class="difficulty-row"><span id="difficultyLabel">Catch difficulty: Easy</span><span id="rarityLabel">Common</span></div>
+  <div class="ball-count" id="ballCount">🔴 Poké Balls: 5</div>
+  <div style="display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;margin:12px auto 2px">
+   <label for="ballSelect" class="hint">Choose your ball</label>
+   <select id="ballSelect" class="ball-select" aria-label="Choose a Poké Ball">
+    <option value="poke">Poké Ball</option><option value="great">Great Ball</option><option value="ultra">Ultra Ball</option><option value="master">Master Ball</option>
+   </select>
+  </div>
+  <div class="hint" id="ballHint">A trusty classic. Every trainer starts somewhere.</div>
+  <div class="controls" style="margin-top:14px"><button class="btn primary" id="throwBall">Throw Poké Ball!</button><button class="btn soft" id="leaveEncounter">Maybe later</button></div>
+  <p class="hint" id="catchMessage" style="margin-top:12px">Give it your best throw, trainer!</p>
+ </div>
+</div>
+<div class="starter-overlay" id="dexOverlay" role="dialog" aria-modal="true" aria-labelledby="dexTitle">
+ <div class="starter-panel dex-panel">
+  <div class="eyebrow">YOUR DISCOVERIES, YOUR ADVENTURE</div>
+  <h1 id="dexTitle" style="color:#ad6792;margin:8px 0 5px">Pokédex ♡</h1>
+  <p class="hint"><span id="dexCount">0</span> Pokémon caught · Every species is discoverable, whatever you study.</p>
+  <input id="dexSearch" type="search" placeholder="Search Pokémon by name or number…" aria-label="Search Pokédex">
+  <div class="starter-filters" id="dexFilters"></div>
+  <div class="dex-grid" id="dexGrid"><div class="empty">Loading the National Pokédex…</div></div>
+  <button class="btn soft" id="closeDex">Close Pokédex</button>
+ </div>
+</div>
+<div class="starter-overlay" id="starterOverlay" role="dialog" aria-modal="true" aria-labelledby="starterTitle"><div class="starter-panel"><div class="eyebrow">A NEW ADVENTURE AWAITS</div><h1 id="starterTitle" style="color:#ad6792;margin:8px 0 5px">Choose your Pokémon ♡</h1><p class="hint">Pick any companion from across the regions. Your Pokémon will study by your side.</p><div class="starter-filters" id="starterFilters" aria-label="Filter Pokémon by region"></div><div class="starter-grid" id="starterGrid"></div><button class="btn primary starter-confirm" id="confirmStarter">Choose your Pokémon ♡</button><div class="hint" style="margin-top:10px">Your companion stays with you. Missed days never make them disappear.</div></div></div><main class="wrap">
+<header class="top"><div><div class="brand">✿ PokéStudy ♡</div><div class="sub">train a little. grow a little. become your best self.</div></div><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="btn outline tiny" id="openDex">📖 Pokédex</button><div class="pill">YOUR STUDY ADVENTURE ✨</div></div></header>
+<div class="layout"><section>
+<div class="card timer-card"><div class="eyebrow">YOUR NEXT ADVENTURE STARTS HERE</div><div class="timer" id="clock">25:00</div><div class="timer-label" id="status">READY, TRAINER? ♡</div><div class="track"><div class="progress" id="progress"></div></div><div class="controls"><button class="btn primary" id="start">Start studying ♡</button><button class="btn soft" id="reset">Reset</button><button class="btn finish" id="finish">Finish session</button></div><p class="hint" id="timerHint">Choose a subject, pick a duration, and earn some XP.</p>
+<div class="companion"><img class="mon-img" id="monImage" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="Eevee"/><div style="flex:1;min-width:0"><div class="hint">YOUR STUDY PARTNER</div><div class="companion-name" id="monName">Eevee ♡</div><div class="hint"><span id="xp">0</span> XP · Level <span id="level">1</span></div><div class="xpbar"><div class="xpfill" id="xpFill"></div></div><div class="hint" id="xpHint">Complete a session to earn XP!</div></div></div>
+<button class="btn outline tiny starter-change" id="changeStarter">♡ Browse all Pokémon</button>
+</div>
+<div class="stats"><div class="stat"><div class="num" id="todayCount">0</div><small>✿ sessions today</small></div><div class="stat"><div class="num" id="streak">0 🔥</div><small>day streak</small></div><div class="stat"><div class="num" id="totalXp">0</div><small>⭐ total XP</small></div></div>
+<div class="card history"><div class="section-head"><div class="section-title">📖 Adventure log</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn outline tiny" id="exportSave">⬇ Backup</button><button class="btn outline tiny" id="importSave">⬆ Restore</button><input id="importFile" type="file" accept="application/json,.json" hidden><button class="btn outline tiny" id="clearHistory">Clear</button></div></div><div class="history-list" id="history"><div class="empty">Your first adventure is waiting 🌷</div></div><div class="section-title" style="margin-top:14px">🏅 Trainer badges</div><div class="badge-list" id="badges"><span class="achievement">🌱 New trainer</span></div></div>
+</section><aside class="right-col">
+<div class="card settings"><div class="field"><label for="subject">WHAT ARE WE TRAINING?</label><select class="select" id="subject"><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>English</option><option>Quantum Club</option><option>Research</option><option>JEE practice</option></select></div><div class="field"><label>CHOOSE YOUR SESSION</label><div class="presets" id="presets"><button class="preset" data-min="15">15 min</button><button class="preset active" data-min="25">25 min</button><button class="preset" data-min="45">45 min</button><button class="preset" data-min="60">60 min</button><button class="preset" data-min="90">90 min</button><button class="preset" data-min="120">120 min</button></div></div><div class="field"><label for="custom">CUSTOM MINUTES</label><div class="add-row"><input id="custom" type="number" min="1" max="300" placeholder="e.g. 35"><button class="btn soft tiny" id="applyCustom">Set</button></div></div><div class="field"><label for="newSubject">ADD A SUBJECT</label><div class="add-row"><input id="newSubject" maxlength="28" placeholder="New subject..."><button class="btn soft tiny" id="addSubject">Add</button></div></div></div>
+<div class="card music"><div class="section-title">🎵 A little soundscape</div><div class="hint">Choose a cosy sound for your training session. No ads, no external tabs.</div><div class="music-row"><button class="music-option active" data-sound="off">Quiet</button><button class="music-option" data-sound="rain">🌧 Rain</button><button class="music-option" data-sound="lofi">☁ Lo-fi</button><button class="music-option" data-sound="piano">🎹 Piano</button></div><div class="add-row"><input id="volume" type="range" min="0" max="100" value="25" aria-label="Volume"><span class="hint" id="soundStatus">Sound off</span></div><div class="hint sound-note">Tiny generated ambience, right here in your browser ✨</div></div>
+</aside></div><div class="footer">made with ♡ for your academic evolution · fan-made study project, not affiliated with Nintendo or Pokémon</div></main><div class="toast" id="toast"></div>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id),KEY='pokeStudy.v1';
+const POKEMON=[
+{id:1,name:'Bulbasaur',region:'Kanto',type:'Grass / Poison'},{id:4,name:'Charmander',region:'Kanto',type:'Fire'},{id:7,name:'Squirtle',region:'Kanto',type:'Water'},
+{id:152,name:'Chikorita',region:'Johto',type:'Grass'},{id:155,name:'Cyndaquil',region:'Johto',type:'Fire'},{id:158,name:'Totodile',region:'Johto',type:'Water'},
+{id:252,name:'Treecko',region:'Hoenn',type:'Grass'},{id:255,name:'Torchic',region:'Hoenn',type:'Fire'},{id:258,name:'Mudkip',region:'Hoenn',type:'Water'},
+{id:387,name:'Turtwig',region:'Sinnoh',type:'Grass'},{id:390,name:'Chimchar',region:'Sinnoh',type:'Fire'},{id:393,name:'Piplup',region:'Sinnoh',type:'Water'},
+{id:495,name:'Snivy',region:'Unova',type:'Grass'},{id:498,name:'Tepig',region:'Unova',type:'Fire'},{id:501,name:'Oshawott',region:'Unova',type:'Water'},
+{id:650,name:'Chespin',region:'Kalos',type:'Grass'},{id:653,name:'Fennekin',region:'Kalos',type:'Fire'},{id:656,name:'Froakie',region:'Kalos',type:'Water'},
+{id:722,name:'Rowlet',region:'Alola',type:'Grass / Flying'},{id:725,name:'Litten',region:'Alola',type:'Fire'},{id:728,name:'Popplio',region:'Alola',type:'Water'},
+{id:810,name:'Grookey',region:'Galar',type:'Grass'},{id:813,name:'Scorbunny',region:'Galar',type:'Fire'},{id:816,name:'Sobble',region:'Galar',type:'Water'},
+{id:906,name:'Sprigatito',region:'Paldea',type:'Grass'},{id:909,name:'Fuecoco',region:'Paldea',type:'Fire'},{id:912,name:'Quaxly',region:'Paldea',type:'Water'},
+{id:25,name:'Pikachu',region:'Favorites',type:'Electric'},{id:133,name:'Eevee',region:'Favorites',type:'Normal'},{id:39,name:'Jigglypuff',region:'Favorites',type:'Fairy'},
+{id:37,name:'Vulpix',region:'Favorites',type:'Fire'},{id:175,name:'Togepi',region:'Favorites',type:'Fairy'},{id:447,name:'Riolu',region:'Favorites',type:'Fighting'},{id:403,name:'Shinx',region:'Favorites',type:'Electric'},{id:744,name:'Rockruff',region:'Favorites',type:'Rock'},{id:921,name:'Pawmi',region:'Favorites',type:'Electric'}
+];const ART=id=>'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+id+'.png';let activeRegion='All';
+let data=load(),duration=25,remaining=1500,endAt=null,interval=null,running=false,audio=null;function load(){try{return JSON.parse(localStorage.getItem(KEY))||{sessions:[],subjects:[],xp:0,companion:'133',companionName:'Eevee',starterChosen:false,balls:5,ballInventory:{poke:5,great:0,ultra:0,master:0},selectedBall:'poke',caught:[],seen:[],pendingEncounter:null}}catch{return{sessions:[],subjects:[],xp:0,companion:'133',companionName:'Eevee',starterChosen:false,balls:5,ballInventory:{poke:5,great:0,ultra:0,master:0},selectedBall:'poke',caught:[],seen:[],pendingEncounter:null}}}data.sessions??=[];data.xp??=0;data.companion??='133';data.companionName??='Eevee';data.starterChosen??=false;data.balls??=5;data.ballInventory??={poke:data.balls,great:0,ultra:0,master:0};data.ballInventory.poke??=data.balls;data.ballInventory.great??=0;data.ballInventory.ultra??=0;data.ballInventory.master??=0;data.selectedBall??='poke';data.caught??=[];data.seen??=[];data.pendingEncounter??=null;function save(){localStorage.setItem(KEY,JSON.stringify(data))}function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}function setDuration(m){if(running)return toast('Pause your training first ♡');duration=m;remaining=m*60;$('clock').textContent=fmt(remaining);$('progress').style.width='0%';document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',Number(b.dataset.min)===m));$('timerHint').textContent=m+' minutes. You can do this, trainer!'}function calcStreak(sessions){const dates=new Set(sessions.map(s=>new Date(s.date).toDateString()));let d=new Date();if(!dates.has(d.toDateString()))d.setDate(d.getDate()-1);let n=0;while(dates.has(d.toDateString())&&n<366){n++;d.setDate(d.getDate()-1)}return n}function render(){const today=new Date().toDateString(),sessions=data.sessions;$('todayCount').textContent=sessions.filter(s=>new Date(s.date).toDateString()===today).length;$('streak').textContent=calcStreak(sessions)+' 🔥';$('xp').textContent=data.xp;$('totalXp').textContent=data.xp;const level=Math.floor(data.xp/100)+1,into=data.xp%100;$('level').textContent=level;$('xpFill').style.width=into+'%';$('xpHint').textContent=(100-into)+' XP to level '+(level+1);$('monName').textContent=data.companionName+' ♡';$('monImage').src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+data.companion+'.png';$('history').innerHTML='';if(!sessions.length){$('history').innerHTML='<div class="empty">Your first adventure is waiting 🌷</div>'}else sessions.slice(0,12).forEach(s=>{const row=document.createElement('div');row.className='session';const left=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small'),right=document.createElement('div');strong.textContent=s.subject;small.textContent=new Date(s.date).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});left.append(strong,small);right.className='duration';right.textContent=s.minutes+' min · +'+s.xp+' XP';row.append(left,right);$('history').append(row)});const totalMinutes=sessions.reduce((n,x)=>n+(Number(x.minutes)||0),0),inv=data.ballInventory||{};const milestones=[['🌱','First steps','Complete 1 study session',sessions.length>=1],['⭐','Five sessions','Complete 5 study sessions',sessions.length>=5],['🏅','Focus pro','Complete 20 study sessions',sessions.length>=20],['⏳','Ten-hour club','Study for 10 hours total',totalMinutes>=600],['⬆','Level up','Reach level 2',data.xp>=100],['🔥','Three-day streak','Study on 3 consecutive days',calcStreak(sessions)>=3],['🌙','Week of wonder','Study on 7 consecutive days',calcStreak(sessions)>=7],['🎉','First catch','Catch your first Pokémon',data.caught.length>=1],['📚','Pokédex explorer','Catch 25 Pokémon',data.caught.length>=25],['🔵','Ball collector','Earn a Great Ball',Number(inv.great||0)>0],['🟣','Legendary luck','Earn a Master Ball',Number(inv.master||0)>0]];$('badges').innerHTML=milestones.map(([emoji,name,desc,earned])=>'<span class="achievement '+(earned?'':'locked')+'" title="'+desc+'">'+(earned?emoji:'🔒')+' '+name+'</span>').join('')}function tick(){remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));$('clock').textContent=fmt(remaining);$('progress').style.width=((duration*60-remaining)/(duration*60)*100)+'%';if(remaining<=0){stop();record(true);toast('Session complete! You earned XP! ✨');$('status').textContent='YOU DID IT, TRAINER! 🎉';$('timerHint').textContent='Your Pokémon is proud of you. Take a little break!'}}function start(){if(running)return;endAt=Date.now()+remaining*1000;running=true;$('start').textContent='Pause';$('status').textContent='TRAINER, YOU GOT THIS ♡';$('timerHint').textContent='One question, one page, one step at a time.';interval=setInterval(tick,250)}function stop(){running=false;clearInterval(interval);interval=null;$('start').textContent='Start studying ♡'}function record(completed=false){const elapsed=completed?duration:Math.floor((duration*60-remaining)/60);if(elapsed<1)return false;const xp=Math.max(1,elapsed),subject=$('subject').value;data.sessions.unshift({subject,minutes:elapsed,xp,date:new Date().toISOString()});data.xp+=xp;
+ data.ballInventory??={poke:data.balls||0,great:0,ultra:0,master:0};
+ data.ballInventory.poke=(data.ballInventory.poke||0)+1;data.balls=data.ballInventory.poke;
+ const completedCount=data.sessions.length;
+ if(completedCount%3===0)data.ballInventory.great=(data.ballInventory.great||0)+1;
+ if(completedCount%6===0)data.ballInventory.ultra=(data.ballInventory.ultra||0)+1;
+ if(data.xp>=1000&&!data.ballInventory.masterAwarded){data.ballInventory.master=1;data.ballInventory.masterAwarded=true;toast('A Master Ball has been added to your bag! ✨')}
+ else if(completedCount%6===0)toast('Milestone reward: an Ultra Ball! 💙');
+ else if(completedCount%3===0)toast('Milestone reward: a Great Ball! 💗');
+ save();render();remaining=duration*60;$('clock').textContent=fmt(remaining);$('progress').style.width='0%';createEncounter(subject,elapsed);return true}function reset(){stop();remaining=duration*60;$('clock').textContent=fmt(remaining);$('progress').style.width='0%';$('status').textContent='READY, TRAINER? ♡';$('timerHint').textContent='Fresh start. No pressure.'}$('start').addEventListener('click',()=>{if(running){tick();stop();$('status').textContent='PAUSED — TAKE YOUR TIME';$('timerHint').textContent='Ready when you are, trainer.'}else start()});$('reset').addEventListener('click',reset);$('finish').addEventListener('click',()=>{if(!running&&remaining===duration*60)return toast('Start a session first ♡');stop();if(record(false))toast('Session saved! +XP for your team ♡');else{reset();toast('A tiny start still counts. Keep going!')}});document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>setDuration(Number(b.dataset.min))));$('applyCustom').addEventListener('click',()=>{const n=Number($('custom').value);if(!Number.isInteger(n)||n<1||n>300)return toast('Choose between 1 and 300 minutes');setDuration(n)});$('addSubject').addEventListener('click',()=>{const name=$('newSubject').value.trim();if(!name)return;if([...$('subject').options].some(o=>o.text.toLowerCase()===name.toLowerCase()))return toast('That subject is already on your team ♡');$('subject').add(new Option(name,name));$('subject').value=name;$('newSubject').value='';save();toast('New subject joined your team!')});$('clearHistory').addEventListener('click',()=>{if(!data.sessions.length)return;if(confirm('Clear all adventure history, XP and streaks?')){data.sessions=[];data.xp=0;save();render();toast('Adventure log cleared')}});
+// Gentle generated soundscapes via Web Audio; no downloads, tracking or ads.
+function stopSound(){if(audio){audio.nodes.forEach(n=>{try{n.stop?.()}catch{}try{n.disconnect()}catch{}});try{audio.ctx.close()}catch{}audio=null}}function playSound(kind){stopSound();document.querySelectorAll('.music-option').forEach(b=>b.classList.toggle('active',b.dataset.sound===kind));if(kind==='off'){$('soundStatus').textContent='Sound off';return}const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx){toast('Audio is not supported in this browser');return}const ctx=new Ctx(),gain=ctx.createGain();gain.gain.value=Number($('volume').value)/100*.18;gain.connect(ctx.destination);const nodes=[];if(kind==='rain'){const buffer=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),channel=buffer.getChannelData(0);for(let i=0;i<channel.length;i++)channel[i]=Math.random()*2-1;const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter();src.buffer=buffer;src.loop=true;filter.type='lowpass';filter.frequency.value=850;src.connect(filter);filter.connect(gain);src.start();nodes.push(src,filter)}else{const notes=kind==='lofi'?[130.81,164.81,196,246.94]:[261.63,329.63,392,523.25];notes.forEach((hz,i)=>{const osc=ctx.createOscillator(),g=ctx.createGain(),filter=ctx.createBiquadFilter();osc.type=kind==='lofi'?'triangle':'sine';osc.frequency.value=hz;g.gain.value=i===0?.22:.08;filter.type='lowpass';filter.frequency.value=kind==='lofi'?500:1200;osc.connect(filter);filter.connect(g);g.connect(gain);osc.start();nodes.push(osc,g,filter)})}audio={ctx,nodes,gain};$('soundStatus').textContent=kind==='rain'?'Rain ambience on':kind==='lofi'?'Lo-fi tones on':'Piano-like tones on';ctx.resume()}document.querySelectorAll('.music-option').forEach(b=>b.addEventListener('click',()=>playSound(b.dataset.sound)));$('volume').addEventListener('input',()=>{if(audio)audio.gain.gain.value=Number($('volume').value)/100*.18});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running)tick()});
+
+// National Pokédex + study-linked wild encounters. Species and types are loaded from PokéAPI.
+const API='https://pokeapi.co/api/v2',DEX_MAX=1025;
+const regionFor=id=>id<=151?'Kanto':id<=251?'Johto':id<=386?'Hoenn':id<=493?'Sinnoh':id<=649?'Unova':id<=721?'Kalos':id<=809?'Alola':id<=905?'Galar':'Paldea';
+const subjectTypes={
+ mathematics:['psychic','steel'],maths:['psychic','steel'],physics:['electric','steel'],
+ chemistry:['fire','poison'],biology:['grass','bug'],english:['fairy','flying'],
+ history:['psychic','fighting'],'political science':['psychic','fighting'],
+ 'quantum club':['psychic','electric'],research:['ghost','psychic'],
+ 'jee practice':['psychic','steel']
+};
+let nationalDex=[],typePools={},dexRegion='All',dexReady=false,encounterBusy=false;
+const encounterOverlay=$('encounterOverlay'),dexOverlay=$('dexOverlay');
+function normType(t){return String(t||'').toLowerCase()}
+async function loadNationalDex(){
+ if(dexReady)return nationalDex;
+ try{
+  const cached=localStorage.getItem('pokeStudy.dex.names');
+  if(cached){nationalDex=JSON.parse(cached)}
+  else{
+   const r=await fetch(API+'/pokemon-species?limit='+DEX_MAX);
+   if(!r.ok)throw new Error('Pokédex service unavailable');
+   const j=await r.json();
+   nationalDex=j.results.map((x,i)=>({id:i+1,name:x.name.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()),region:regionFor(i+1)}));
+   try{localStorage.setItem('pokeStudy.dex.names',JSON.stringify(nationalDex))}catch{}
+  }
+  dexReady=true;return nationalDex;
+ }catch(e){
+  // The starter catalogue remains usable offline; the full National Dex needs a connection once.
+  nationalDex=POKEMON.filter(p=>p.region!=='Favorites').map(p=>({id:p.id,name:p.name,region:p.region}));
+  toast('Connect to the internet once to load all 1,025 Pokédex entries.');
+  dexReady=true;return nationalDex;
+ }
+}
+async function getTypePool(type){
+ if(typePools[type])return typePools[type];
+ try{const r=await fetch(API+'/type/'+type);if(!r.ok)throw new Error();const j=await r.json();typePools[type]=j.pokemon.map(x=>Number(x.pokemon.url.match(/\/pokemon\/(\d+)\//)?.[1])).filter(id=>id>0&&id<=DEX_MAX);return typePools[type]}catch{return []}
+}
+function weightedPick(ids){return ids[Math.floor(Math.random()*ids.length)]}
+// Canonical species IDs for Legendary and Mythical Pokémon through Generation IX.
+const LEGENDARY_IDS=[144,145,146,150,151,243,244,245,249,250,251,377,378,379,380,381,382,383,384,385,386,480,481,482,483,484,485,486,487,488,489,490,491,492,493,494,638,639,640,641,642,643,644,645,646,647,648,649,716,717,718,719,720,721,772,773,785,786,787,788,789,790,791,792,800,801,802,803,804,805,806,807,808,809,888,889,890,891,892,893,894,895,896,897,898,905,1001,1002,1003,1004,1007,1008,1009,1010,1014,1015,1016,1017,1024,1025];
+
+const EPIC_SESSION_MINUTES=90;
+async function speciesInfo(id){
+ try{const r=await fetch(API+'/pokemon-species/'+id);if(!r.ok)throw new Error();const x=await r.json();return {captureRate:x.capture_rate??45,legendary:!!x.is_legendary,mythical:!!x.is_mythical}}catch{return {captureRate:45,legendary:LEGENDARY_IDS.includes(id),mythical:false}}
+}
+function catchDifficulty(info){
+ if(info.legendary||info.mythical)return 'Legendary';
+ if(info.captureRate>=180)return 'Easy';
+ if(info.captureRate>=90)return 'Moderate';
+ return 'Hard';
+}
+async function createEncounter(subject,minutes){
+ if(data.pendingEncounter){showEncounter(data.pendingEncounter);return}
+ if(encounterBusy)return;encounterBusy=true;
+ try{
+  await loadNationalDex();
+  const base=subjectTypes[subject.toLowerCase()]||[];
+  let id;
+  // Big study milestones unlock a small chance at a Legendary/Mythical encounter.
+  const epic=minutes>=EPIC_SESSION_MINUTES;
+  const legendaryChance=epic?.10:.003;
+  if(Math.random()<legendaryChance){
+   id=weightedPick(LEGENDARY_IDS);
+  }else if(base.length&&Math.random()<.30){
+   // Subject influences the encounter, but never locks any species out.
+   const type=base[Math.floor(Math.random()*base.length)],pool=await getTypePool(type);
+   id=pool.length?weightedPick(pool.filter(n=>!LEGENDARY_IDS.includes(n))):Math.floor(Math.random()*DEX_MAX)+1;
+  }else{
+   // Open-world encounter pool: every National Dex species remains eligible.
+   do{id=Math.floor(Math.random()*DEX_MAX)+1}while(LEGENDARY_IDS.includes(id));
+  }
+  const species=nationalDex.find(p=>p.id===id)||{id,name:'Pokémon #'+id,region:regionFor(id)};
+  const detail=await fetch(API+'/pokemon/'+id).then(r=>r.ok?r.json():null).catch(()=>null);
+  const types=detail?.types?.map(t=>t.type.name)||[];
+  const info=await speciesInfo(id);
+  const difficulty=catchDifficulty(info);
+  const rarity=info.legendary?'Legendary encounter':info.mythical?'Mythical encounter':(Math.random()<(.025+Math.min(.12,Math.max(0,minutes-25)*.0015))?'Rare encounter':'Wild encounter');
+  data.pendingEncounter={id:species.id,name:species.name,region:species.region,types,rarity,subject,minutes,captureRate:info.captureRate,legendary:info.legendary,mythical:info.mythical,difficulty};
+  data.seen=Array.from(new Set([...data.seen,id]));
+  save();showEncounter(data.pendingEncounter);
+ }catch(e){toast('Your session is saved! A wild encounter will be ready next time.')}
+ finally{encounterBusy=false}
+}
+const BALLS={poke:{name:'Poké Ball',emoji:'🔴',mult:1,desc:'A trusty classic. Every trainer starts somewhere.'},great:{name:'Great Ball',emoji:'🔵',mult:1.5,desc:'A stronger ball for a better chance.'},ultra:{name:'Ultra Ball',emoji:'🟡',mult:2,desc:'A high-performance ball for tricky catches.'},master:{name:'Master Ball',emoji:'🟣',mult:999,desc:'A one-of-a-kind guaranteed catch. Save it for a special friend!'}};
+function inventory(){data.ballInventory??={poke:data.balls||0,great:0,ultra:0,master:0};return data.ballInventory}
+function renderBallInventory(){
+ const inv=inventory(),select=$('ballSelect'),selected=data.selectedBall||'poke';
+ $('ballCount').textContent=Object.keys(BALLS).map(k=>BALLS[k].emoji+' '+BALLS[k].name+': '+(inv[k]||0)).join('  ·  ');
+ Array.from(select.options).forEach(o=>{o.textContent=BALLS[o.value].name+' ('+(inv[o.value]||0)+')';o.disabled=(inv[o.value]||0)<1});
+ if((inv[selected]||0)<1)data.selectedBall=Object.keys(BALLS).find(k=>(inv[k]||0)>0)||'poke';
+ select.value=data.selectedBall;
+ const b=BALLS[data.selectedBall]||BALLS.poke;$('ballHint').textContent=b.desc;
+ const count=inv[data.selectedBall]||0;$('throwBall').disabled=count<1;$('throwBall').textContent=count?'Throw '+b.name+'!':'No '+b.name+'s left';
+}
+$('ballSelect').addEventListener('change',e=>{data.selectedBall=e.target.value;save();renderBallInventory()});
+function showEncounter(p){
+ if(!p)return;
+ resetCatchAnimation();
+ $('wildImage').src=ART(p.id);$('wildImage').alt=p.name;
+ $('wildName').textContent=p.name;$('wildMeta').textContent=(p.types?.join(' / ')||'Unknown type')+' · '+p.region;
+ $('encounterContext').textContent='After '+p.minutes+' minutes of '+p.subject+', a visitor appeared!';
+ $('catchMessage').textContent=p.rarity==='Rare encounter'?'Something special appeared! Take your shot!':'A new friend might be waiting for you.';
+ renderBallInventory();
+ encounterOverlay.classList.add('open');
+}
+let catchAnimationRunning=false;
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function resetCatchAnimation(){
+ const ball=$('throwBallSprite'),stage=$('wildStage'),flash=$('captureFlash');
+ ball.className='throw-ball';stage.classList.remove('captured','break-free');flash.classList.remove('show');
+ $('wildImage').style.opacity='1';
+}
+$('throwBall').addEventListener('click',async()=>{
+ const p=data.pendingEncounter;if(!p||catchAnimationRunning)return;const inv=inventory(),ballType=data.selectedBall||'poke';if((inv[ballType]||0)<1)return;
+ catchAnimationRunning=true;
+ const btn=$('throwBall'),leave=$('leaveEncounter'),ball=$('throwBallSprite'),stage=$('wildStage'),flash=$('captureFlash');
+ btn.disabled=true;leave.disabled=true;inv[ballType]--;data.balls=inv.poke||0;save();renderBallInventory();
+ $('catchMessage').textContent='You threw a Poké Ball…';
+ resetCatchAnimation();
+ // Ball flies into the wild Pokémon, which is drawn into the ball.
+ ball.classList.add('fly');await wait(590);
+ ball.className='throw-ball hit';flash.classList.add('show');stage.classList.add('captured');
+ $('catchMessage').textContent='Oh! The Pokémon was caught inside!';
+ await wait(430);
+ $('catchMessage').textContent='…';
+ // PokeAPI capture_rate ranges from 1–255. Lower values mean harder catches.
+ const speciesRate=Number(p.captureRate??45);
+ const baseCatchRate=Math.max(.08,Math.min(.88,.18+(speciesRate/255)*.70));
+ const catchRate=ballType==='master'?1:Math.min(.98,baseCatchRate*(BALLS[ballType]?.mult||1));
+ const success=Math.random()<catchRate;
+ if(success){
+  ball.className='throw-ball caught';
+  for(let i=0;i<3;i++){ball.className='throw-ball shake';await wait(480)}
+  ball.className='throw-ball caught';
+  await wait(450);
+  const already=data.caught.includes(p.id);data.caught=Array.from(new Set([...data.caught,p.id]));
+  data.pendingEncounter=null;save();
+  $('catchMessage').textContent='✨ GOTCHA! '+p.name+' was caught! ✨';
+  leave.textContent='Lovely!';
+  toast(already?p.name+' — another lovely encounter!':p.name+' was added to your Pokédex!');
+  await wait(1450);
+  encounterOverlay.classList.remove('open');leave.textContent='Maybe later';renderDexCount();
+ }else{
+  ball.className='throw-ball escape';stage.classList.remove('captured');stage.classList.add('break-free');
+  await wait(550);
+  $('catchMessage').textContent=p.name+' broke free! '+((p.legendary||p.mythical)?'Legendary Pokémon are tough catches. Keep trying!':'Try again, trainer.');
+  $('wildImage').style.opacity='1';resetCatchAnimation();
+  renderBallInventory();
+  save();
+ }
+ leave.disabled=false;catchAnimationRunning=false;
+});
+$('leaveEncounter').addEventListener('click',()=>{encounterOverlay.classList.remove('open');$('leaveEncounter').textContent='Maybe later'});
+function renderDexCount(){$('dexCount').textContent=data.caught.length+' / '+DEX_MAX}
+async function openDex(){
+ dexOverlay.classList.add('open');$('dexGrid').innerHTML='<div class="empty dex-empty">Loading the National Pokédex…</div>';
+ await loadNationalDex();renderDexFilters();renderDexGrid();renderDexCount();
+}
+function renderDexFilters(){
+ const filters=['All','Kanto','Johto','Hoenn','Sinnoh','Unova','Kalos','Alola','Galar','Paldea','Caught'];
+ $('dexFilters').innerHTML='';filters.forEach(f=>{const b=document.createElement('button');b.className='starter-filter'+(dexRegion===f?' active':'');b.textContent=f;b.addEventListener('click',()=>{dexRegion=f;renderDexFilters();renderDexGrid()});$('dexFilters').append(b)});
+}
+function renderDexGrid(){
+ const q=$('dexSearch').value.trim().toLowerCase(),grid=$('dexGrid');grid.innerHTML='';
+ let list=nationalDex.filter(p=>(dexRegion==='All'||(dexRegion==='Caught'?data.caught.includes(p.id):p.region===dexRegion))&&(!q||p.name.toLowerCase().includes(q)||String(p.id)===q));
+ list.slice(0,250).forEach(p=>{
+  const caught=data.caught.includes(p.id),seen=data.seen.includes(p.id)||caught;
+  const card=document.createElement('div');card.className='dex-entry'+(caught?' caught':!seen?' unknown':'');
+  const img=document.createElement('img');img.src=ART(p.id);img.alt=caught||seen?p.name:'Undiscovered Pokémon';img.loading='lazy';
+  const name=document.createElement('strong');name.textContent=caught||seen?p.name:'???';
+  const num=document.createElement('small');num.textContent='#'+String(p.id).padStart(4,'0');
+  const state=document.createElement('span');state.className='dex-state';state.textContent=caught?'CAUGHT':seen?'SEEN':'UNDISCOVERED';
+  card.append(img,name,num,state);grid.append(card);
+ });
+ if(!list.length)grid.innerHTML='<div class="empty dex-empty">No Pokémon found. Try another search! 🌷';
+}
+
+$('exportSave').addEventListener('click',()=>{
+ const payload={app:'PokeStudy',version:1,exportedAt:new Date().toISOString(),data};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pokestudy-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Your PokéStudy backup is ready! 💗');
+});
+$('importSave').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{const parsed=JSON.parse(await file.text()),incoming=parsed.data;
+  if(parsed.app!=='PokeStudy'||!incoming||!Array.isArray(incoming.sessions)||!Array.isArray(incoming.caught)||!Number.isFinite(Number(incoming.xp)))throw new Error('That file does not look like a PokéStudy backup.');
+  if(!confirm('Restore this backup? It will replace the progress currently saved in this browser.'))return;
+  data=incoming;data.sessions??=[];data.caught??=[];data.seen??=[];data.xp=Number(data.xp)||0;data.ballInventory??={poke:Number(data.balls)||0,great:0,ultra:0,master:0};data.balls=Number(data.ballInventory.poke)||0;data.pendingEncounter??=null;save();render();renderDexCount();toast('Backup restored. Welcome back, trainer! ✨');
+ }catch(err){toast(err.message||'Could not read that backup file.')}finally{e.target.value=''}
+});
+$('openDex').addEventListener('click',openDex);$('closeDex').addEventListener('click',()=>dexOverlay.classList.remove('open'));
+$('dexSearch').addEventListener('input',renderDexGrid);
+
+// Region-based Pokédex picker. Artwork uses the official-artwork set.
+let pendingStarter={id:data.companion,name:data.companionName};const overlay=$('starterOverlay');
+const regions=['All','Kanto','Johto','Hoenn','Sinnoh','Unova','Kalos','Alola','Galar','Paldea','Favorites'];
+function renderFilters(){ $('starterFilters').innerHTML='';regions.forEach(region=>{const b=document.createElement('button');b.className='starter-filter'+(activeRegion===region?' active':'');b.textContent=region==='All'?'All Pokémon':region;b.addEventListener('click',()=>{activeRegion=region;renderFilters();renderStarterGrid()});$('starterFilters').append(b)}) }
+function renderStarterGrid(){const grid=$('starterGrid');grid.innerHTML='';const list=POKEMON.filter(p=>activeRegion==='All'||p.region===activeRegion);list.forEach(p=>{const b=document.createElement('button');b.className='starter-option'+(String(p.id)===String(pendingStarter.id)?' selected':'');b.dataset.id=p.id;b.dataset.name=p.name;const img=document.createElement('img');img.src=ART(p.id);img.alt=p.name;img.loading='lazy';const name=document.createElement('strong');name.textContent=p.name;const type=document.createElement('small');type.textContent=p.type;const region=document.createElement('span');region.className='region';region.textContent=p.region==='Favorites'?'Fan favourites':p.region;b.append(img,name,type,region);b.addEventListener('click',()=>{pendingStarter={id:String(p.id),name:p.name};renderStarterGrid();$('confirmStarter').textContent='Choose '+p.name+' ♡'});grid.append(b)})}
+function openStarter(){pendingStarter={id:data.companion,name:data.companionName};activeRegion='All';renderFilters();renderStarterGrid();$('confirmStarter').textContent='Choose '+pendingStarter.name+' ♡';overlay.classList.add('open')}
+$('confirmStarter').addEventListener('click',()=>{data.companion=String(pendingStarter.id);data.companionName=pendingStarter.name;data.starterChosen=true;save();render();overlay.classList.remove('open');toast(pendingStarter.name+' joined your study adventure! ♡')});
+$('changeStarter').addEventListener('click',openStarter);
+render();$('clock').textContent=fmt(remaining);const welcomed=localStorage.getItem('pokeStudy.welcomed')==='yes';if(!welcomed){$('welcomeOverlay').classList.add('open')}else if(!data.starterChosen)openStarter();if(data.pendingEncounter)showEncounter(data.pendingEncounter);$('welcomeStart').addEventListener('click',()=>{$('welcomeOverlay').classList.remove('open');localStorage.setItem('pokeStudy.welcomed','yes');if(!data.starterChosen)openStarter()});})();
+</script></body></html>

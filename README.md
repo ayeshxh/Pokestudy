@@ -19,3 +19,12 @@ PokéStudy is designed to work on phones, tablets, and desktop browsers. On smal
 
 ## Visual theme
 The interface uses a Poké Ball red, Pokédex navy, route green, and warm cream palette, with game-inspired panels and status bars.
+
+## Game-inspired interface
+The visual system uses a trainer HUD, battle-style focus timer, partner Pokémon card, XP bar, and Pokédex-inspired red casing with a dark display.
+
+## Navigation and sound
+The app has separate Timer, My Team, Pokédex, Adventure, and Sound tabs. Soundscapes use the browser Web Audio API and begin after a user taps a sound option; browser audio permissions and device volume still apply.
+
+## Trainer HQ update
+The app now has dedicated Timer, My Pokémon, Pokédex, Adventure, and Sound Lab tabs; an immersive full-screen timer; a broader starter subject list with custom subjects; and a browser audio test control. Sound playback requires the browser to allow audio and the device volume to be on.

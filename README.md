@@ -34,3 +34,9 @@ The interface uses a warm, lived-in Pokémon Center-inspired palette and trainer
 
 ## Pokémon Center world pass
 Refined the room-like background, stronger trainer navigation, high-contrast Pokédex display, clickable Adventure Mode shortcut, and more audible lo-fi/piano soundscapes.
+
+## Warm piano sound
+The piano soundscape now uses layered harmonic partials, a soft struck attack, a decaying envelope, arpeggiated chords, and a subtle generated room reverb.
+
+## Pokémon Center room redesign
+The Timer tab is presented as a Kanto Pokémon Center interior with a wall sign, window, healing station, service counter, in-world focus terminal, and a partner nook. The timer and settings remain interactive controls.

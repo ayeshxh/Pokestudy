@@ -622,6 +622,155 @@ body:after{
  #dexOverlay .dex-panel{padding:14px!important}
 }
 
+
+/* Kanto Pokémon Center: the timer is a terminal built into a lived-in room. */
+:root{--kanto-ink:#173b50;--kanto-blue:#287c9b;--kanto-aqua:#9ed8d4;--kanto-cream:#f8edcf;--kanto-red:#d94a50;--kanto-green:#6f9e73}
+body{
+ background:#9ccfd4;
+ background-image:
+  linear-gradient(180deg,#a7dce0 0 7%,#d8eeea 7% 58%,#a6d4d2 58% 61%,#b98d68 61% 100%);
+ background-attachment:fixed;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:
+  linear-gradient(90deg,transparent 0 4%,#f5ffff66 4.2% 4.7%,transparent 4.9% 95.1%,#f5ffff66 95.3% 95.8%,transparent 96%),
+  repeating-linear-gradient(90deg,transparent 0 24%,#ffffff28 24.1% 24.5%,transparent 24.7% 49%);
+}
+main.wrap{max-width:1320px}
+.top{
+ background:linear-gradient(90deg,#fff1d3,#e0f1d8 56%,#c8e9e8);
+ border:4px solid #1c4a62;border-bottom:8px solid #15384d;border-radius:17px;
+ box-shadow:0 9px 0 #163a5033;
+}
+.brand{font-size:34px;color:#d83f4b;text-transform:uppercase;letter-spacing:-1.3px}
+.brand-ball{width:38px;height:38px}
+.top .sub{color:#255e70;font-weight:1000;letter-spacing:1.3px}
+.trainer-tabs{
+ background:linear-gradient(90deg,#16445d,#287d8e,#17455f);
+ border:4px solid #163a50;border-bottom:8px solid #102f43;border-radius:13px;
+ box-shadow:0 8px 0 #163a5033;
+}
+.trainer-tab{background:#f8edcf;color:#244c5e;border:2px solid #9abdb8;border-bottom:5px solid #648d8b;font-family:ui-monospace,monospace}
+.trainer-tab.active{background:#f5cb55;color:#173d53;border-color:#fff0a6;border-bottom-color:#aa7b24}
+#view-timer>.view-heading{display:none}
+.pokemon-center-room{
+ position:relative;overflow:hidden;padding:18px 20px 15px;border:5px solid #17445c;border-radius:18px;
+ background:
+  linear-gradient(180deg,#d9efeb 0 10%,transparent 10%),
+  linear-gradient(180deg,#c5e6e3 0 61%,#c08f67 61% 100%);
+ box-shadow:0 13px 0 #173e543d,0 22px 45px #173e5425;
+}
+.pokemon-center-room:before{
+ content:"";position:absolute;left:0;right:0;top:0;height:13px;
+ background:repeating-linear-gradient(90deg,#d94a50 0 62px,#fff0d3 62px 124px,#287c9b 124px 186px);
+ border-bottom:3px solid #17445c;
+}
+.center-room-sign{
+ position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;
+ margin:5px auto 16px;padding:9px 18px;background:#fff2d6;border:3px solid #285c70;
+ border-radius:9px;box-shadow:0 5px 0 #173e5433;color:#1d4d62;
+}
+.center-room-sign strong{display:block;font-size:19px;letter-spacing:1.4px}
+.center-room-sign small{display:block;font:800 8px ui-monospace,monospace;letter-spacing:1px;color:#58818a}
+.center-sign-ball{width:28px;height:28px;border:2px solid #1b4258;border-radius:50%;background:linear-gradient(#e64a51 0 44%,#1b4258 44% 56%,#fff3d8 56%);position:relative}
+.center-sign-ball:after{content:"";position:absolute;width:7px;height:7px;left:8px;top:8px;border:2px solid #1b4258;border-radius:50%;background:#fff}
+.center-open{margin-left:14px;padding:5px 8px;background:#d8edcf;border:1px solid #7eaa79;border-radius:4px;font:900 9px ui-monospace,monospace;color:#42734c}
+.center-room-windows{height:125px;display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin:0 3% 0;position:relative}
+.center-window{
+ position:relative;overflow:hidden;border:8px solid #f8edcf;border-bottom-width:12px;border-radius:9px;
+ background:linear-gradient(180deg,#76bcd1 0 54%,#b5d7a4 54% 69%,#76a978 69% 100%);
+ box-shadow:0 0 0 3px #275b70, inset 0 0 0 3px #ffffff70;
+}
+.center-window:before,.center-window:after{content:"";position:absolute;background:#f8edcf;opacity:.95}
+.center-window:before{width:8px;top:0;bottom:0;left:50%}
+.center-window:after{height:7px;left:0;right:0;top:48%}
+.window-cloud{position:absolute;width:80px;height:22px;top:18px;left:15%;border-radius:30px;background:#f7f4df;opacity:.85}
+.window-cloud:after{content:"";position:absolute;width:40px;height:25px;left:22px;bottom:3px;border-radius:50%;background:#f7f4df}
+.center-window small{position:absolute;bottom:2px;right:8px;font:900 8px ui-monospace,monospace;color:#244e5c;z-index:2}
+.healing-station{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#f7e9ce,#e8d9bc);border:4px solid #477c83;border-bottom:7px solid #315f6b;border-radius:9px;box-shadow:0 5px 0 #173e5430}
+.station-light{width:54px;height:8px;background:#70c4bb;border:2px solid #2a6474;border-radius:9px;box-shadow:0 0 13px #70c4bb}
+.capsule-row{display:flex;gap:7px;margin:9px 0 6px}
+.capsule-row i{width:24px;height:38px;border:3px solid #28556a;border-radius:14px 14px 8px 8px;background:linear-gradient(#e95058 0 43%,#fff4dc 43% 100%);position:relative}
+.capsule-row i:after{content:"";position:absolute;width:8px;height:8px;left:5px;top:13px;border:2px solid #28556a;border-radius:50%;background:#fff}
+.healing-station small{font:900 8px ui-monospace,monospace;color:#315f6b}
+.center-counter{position:relative;margin-top:18px;padding:0 13px}
+.counter-top{display:flex;justify-content:space-between;padding:7px 13px;background:#285c70;color:#fff0d2;border:3px solid #17445c;border-bottom:0;border-radius:9px 9px 0 0;font:900 9px ui-monospace,monospace;letter-spacing:1px}
+.center-counter-inner{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,.7fr);gap:14px;padding:14px;background:linear-gradient(120deg,#e7d5b4,#fff0d0);border:4px solid #17445c;border-top:3px solid #4e8990}
+.center-terminal{min-width:0}
+.center-terminal .timer-card{
+ margin:0!important;padding:24px 25px 20px!important;
+ background:linear-gradient(145deg,#163c54,#205d72)!important;
+ border:7px solid #8bbdb4!important;border-bottom:11px solid #527f7e!important;
+ border-radius:12px!important;box-shadow:inset 0 0 0 3px #d8edcf,0 7px 0 #173e5440!important;color:#f9efd5!important;
+}
+.center-terminal .timer-card:before{background:linear-gradient(90deg,#e34c55 0 42%,#f7edcf 42% 44%,#e3bd55 44% 100%)!important;height:9px!important}
+.center-terminal .eyebrow{color:#a8d9ce!important;font:900 10px ui-monospace,monospace;letter-spacing:1.5px}
+.center-terminal .timer{color:#fff3cf!important;text-shadow:0 0 17px #9bded0aa!important;font-size:clamp(76px,10vw,112px)!important}
+.center-terminal .timer-label,.center-terminal .hint{color:#c3e0d7!important}
+.center-terminal .track{background:#0e2b40!important;border:2px solid #91bfb4!important;height:17px!important}
+.center-terminal .progress{background:linear-gradient(90deg,#68c99c,#d2d96c)!important}
+.center-terminal .controls{gap:8px}
+.center-terminal .btn.primary{background:#e64c54!important;border-bottom:5px solid #9d303b!important}
+.center-terminal .btn.soft{background:#e5f0dc!important;color:#1d4b5d!important}
+.center-terminal .btn.finish{background:#b7ddae!important;color:#24543c!important}
+.center-terminal #fullscreenTimer{background:#e3bd55!important;color:#173e54!important;border:2px solid #fff0ad!important;border-bottom:5px solid #98722a!important}
+.center-controls .settings{
+ margin:0!important;height:100%;padding:17px!important;
+ background:linear-gradient(160deg,#fff4dc,#d9ebd9)!important;
+ border:4px solid #5c8e88!important;border-bottom:8px solid #315f68!important;border-radius:10px!important;
+ box-shadow:0 7px 0 #173e5430!important;
+}
+.center-controls label{color:#28586b!important}
+.center-controls .select,.center-controls input{background:#fff9e9!important;border:2px solid #83aaa3!important;color:#1b485b!important}
+.center-controls .preset{background:#f7edda!important;border:2px solid #a8c4b4!important;color:#28566a!important}
+.center-controls .preset.active{background:#f4c952!important;border-color:#b58b30!important;color:#183f56!important}
+.partner-nook{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;background:linear-gradient(#d9edda,#b9d9ca);border:3px solid #5d9276;border-bottom:7px solid #386d58;border-radius:9px;color:#214e56}
+.partner-nook-label{font:900 9px ui-monospace,monospace;letter-spacing:1px}
+.partner-peek{width:min(145px,90%);height:135px;object-fit:contain;filter:drop-shadow(0 6px 3px #244c4b55);image-rendering:auto}
+.partner-peek-name{font-size:17px;color:#194d57}
+.partner-nook small{font-size:10px;color:#4d756a}
+.partner-jump{margin-top:10px;padding:8px 10px;border:2px solid #376c70;border-bottom:4px solid #28535d;border-radius:6px;background:#fff1d1;color:#244e5e;font:900 9px ui-monospace,monospace;cursor:pointer}
+.counter-front{display:flex;justify-content:space-between;padding:9px 17px;background:linear-gradient(#d94d54,#b83c47);border:4px solid #17445c;border-top:0;border-radius:0 0 9px 9px;color:#fff0d6;font:900 9px ui-monospace,monospace;letter-spacing:1px}
+.center-floor-sign{text-align:center;margin:15px 0 0;color:#24596b;font:900 9px ui-monospace,monospace;letter-spacing:1.3px}
+.center-floor-sign b{color:#d94a50;padding:0 10px}
+#view-team .view-heading,#view-adventure .view-heading,#view-sound .view-heading,#view-dex .view-heading{background:linear-gradient(90deg,#fff0d0,#d9edda,#c8e9e8);border-color:#467c7d;border-bottom-color:#24586a}
+@media(max-width:850px){
+ .center-counter-inner{grid-template-columns:1fr}
+ .center-room-windows{height:105px}
+ .partner-nook{display:none}
+}
+@media(max-width:540px){
+ .pokemon-center-room{padding:15px 9px 12px}
+ .center-room-sign{padding:8px 10px}
+ .center-room-sign strong{font-size:14px}
+ .center-room-sign small{font-size:7px}
+ .center-room-windows{grid-template-columns:1fr;height:94px;margin:0 2%}
+ .healing-station{display:none}
+ .center-counter{padding:0 2px}
+ .counter-top{font-size:7px;padding:7px}
+ .center-counter-inner{padding:8px}
+ .center-terminal .timer-card{padding:18px 10px!important}
+ .center-terminal .timer{font-size:clamp(60px,16vw,88px)!important}
+ .center-terminal .controls{flex-wrap:wrap}
+ .counter-front{font-size:7px;padding:8px}
+}
+
+
+/* High-specificity terminal skin overrides older dashboard theme rules. */
+#view-timer .center-terminal .timer-card{
+ background:linear-gradient(145deg,#15394f,#205d72)!important;
+ border:7px solid #8bbdb4!important;border-bottom:11px solid #527f7e!important;
+ color:#f9efd5!important;box-shadow:inset 0 0 0 3px #d8edcf,0 7px 0 #173e5440!important;
+}
+#view-timer .center-terminal .timer-card:before{background:linear-gradient(90deg,#e34c55 0 42%,#f7edcf 42% 44%,#e3bd55 44% 100%)!important}
+#view-timer .center-terminal .timer-card:after{content:"POKÉMON CENTER · FOCUS TERMINAL"!important;background:#d8edcf!important;color:#17445c!important;border:2px solid #80b6a8!important}
+#view-timer .center-terminal .timer{color:#fff3cf!important;text-shadow:0 0 17px #9bded0aa!important}
+#view-timer .center-terminal .timer-label,#view-timer .center-terminal .hint{color:#c3e0d7!important}
+#view-timer .center-terminal .track{background:#0e2b40!important;border:2px solid #91bfb4!important}
+#view-timer .center-terminal .progress{background:linear-gradient(90deg,#68c99c,#d2d96c)!important}
+#view-timer .center-controls .settings{background:linear-gradient(160deg,#fff4dc,#d9ebd9)!important;border:4px solid #5c8e88!important;border-bottom:8px solid #315f68!important}
+
 </style></head>
 <body>
 <div class="starter-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -697,16 +846,30 @@ body:after{
  header.insertAdjacentElement('afterend',nav);
  const views=document.createElement('div');views.id='trainerViews';views.className='trainer-views';
  const make=(id,title,subtitle)=>{const p=document.createElement('section');p.id='view-'+id;p.className='trainer-view'+(id==='timer'?' active':'');p.innerHTML='<div class="view-heading"><div><div class="view-kicker">POKÉSTUDY · TRAINER MENU</div><h2>'+title+'</h2><p>'+subtitle+'</p></div><span class="view-chip">✦ ADVENTURE MODE</span></div>';views.appendChild(p);return p};
- const timer=make('timer','Focus Arena','Choose your subject, set your timer, and earn experience.');
+ const timer=make('timer','Pokémon Center','Welcome back, Trainer. Your focus terminal is ready.');
  const team=make('team','Your Pokémon Team','Choose your partner. Grow together, one study session at a time.');
  const dex=make('dex','Regional Pokédex','Your discoveries live here. See who you have caught and who is still waiting.');
  const adventure=make('adventure','Trainer Records','Your sessions, streaks, XP and earned badges.');
  const sound=make('sound','Sound Lab','Set the atmosphere for your next training session.');
  const timerCard=layout.querySelector('.timer-card'),settings=layout.querySelector('.settings'),companion=layout.querySelector('.companion'),change=$('changeStarter'),stats=layout.querySelector('.stats'),history=layout.querySelector('.history'),music=layout.querySelector('.music');
  const openDex=$('openDex');
- if(timerCard){companion?.remove();change?.remove();timer.appendChild(timerCard)}
- if(settings)timer.appendChild(settings);
+ const room=document.createElement('div');room.className='pokemon-center-room';
+ room.innerHTML=`
+  <div class="center-room-sign"><span class="center-sign-ball"></span><div><strong>POKÉMON CENTER</strong><small>TRAINER REST & RECOVERY STATION</small></div><span class="center-open">● OPEN</span></div>
+  <div class="center-room-windows"><div class="center-window"><span class="window-cloud"></span><small>INDIGO PLATEAU · TRAINER LOUNGE</small></div><div class="healing-station"><div class="station-light"></div><div class="capsule-row"><i></i><i></i><i></i><i></i></div><small>POKÉMON HEALING UNIT</small></div></div>
+  <div class="center-counter"><div class="counter-top"><span>TRAINER TERMINAL</span><span>PC · FOCUS NETWORK</span></div><div class="center-counter-inner"><div class="center-terminal"></div><div class="center-controls"></div><div class="partner-nook"><div class="partner-nook-label">YOUR PARTNER IS WAITING</div><img class="partner-peek" alt="Your partner Pokémon"><strong class="partner-peek-name">Your Pokémon</strong><small>Ready for today's adventure</small><button class="partner-jump" type="button">VIEW YOUR TEAM →</button></div></div><div class="counter-front"><span>POKÉMON CENTER</span><span>TRAINER SERVICES · EST. KANTO</span></div></div>
+  <div class="center-floor-sign">REST · TRAIN · EXPLORE <b>✦</b> YOUR NEXT ADVENTURE STARTS HERE</div>`;
+ const terminal=room.querySelector('.center-terminal'),controlDock=room.querySelector('.center-controls');
+ if(timerCard){companion?.remove();change?.remove();terminal.appendChild(timerCard)}
+ if(settings)controlDock.appendChild(settings);
  if(companion){const box=document.createElement('div');box.className='team-showcase';box.appendChild(companion);if(change)box.appendChild(change);team.appendChild(box)}
+ if(companion){
+  const peek=room.querySelector('.partner-peek'),peekName=room.querySelector('.partner-peek-name');
+  const source=companion.querySelector('#monImage'),name=companion.querySelector('#monName');
+  if(source)peek.src=source.src;if(name)peekName.textContent=name.textContent;
+ }
+ room.querySelector('.partner-jump').addEventListener('click',()=>nav.querySelector('[data-tab="team"]')?.click());
+ timer.appendChild(room);
  const teamNote=document.createElement('div');teamNote.className='team-note';teamNote.innerHTML='<span>⚡</span><div><strong>TRAIN TOGETHER</strong><p>Every completed focus session earns XP. Your partner stays with you as you build your streak.</p></div>';team.appendChild(teamNote);
  const dexCard=document.createElement('div');dexCard.className='dex-launch-card';dexCard.innerHTML='<div class="dex-device" aria-hidden="true"><div class="dex-device-screen">NATIONAL<br>POKÉDEX<br><span>● ● ●</span></div></div><div><div class="view-kicker">FIELD GUIDE</div><h3>Every Pokémon has a story.</h3><p>Search the National Pokédex, check your catches, and discover your next companion.</p></div>';if(openDex){dexCard.appendChild(openDex);openDex.textContent='OPEN POKÉDEX →'}dex.appendChild(dexCard);
  if(stats)adventure.appendChild(stats);if(history)adventure.appendChild(history);
@@ -740,7 +903,7 @@ function initSubjects(){
  select.value=[...select.options].some(o=>o.value===previous)?previous:'Mathematics';
 }
 initSubjects();
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}function setDuration(m){if(running)return toast('Pause your training first ♡');duration=m;remaining=m*60;$('clock').textContent=fmt(remaining);$('progress').style.width='0%';document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',Number(b.dataset.min)===m));$('timerHint').textContent=m+' minutes. You can do this, trainer!'}function calcStreak(sessions){const dates=new Set(sessions.map(s=>new Date(s.date).toDateString()));let d=new Date();if(!dates.has(d.toDateString()))d.setDate(d.getDate()-1);let n=0;while(dates.has(d.toDateString())&&n<366){n++;d.setDate(d.getDate()-1)}return n}function render(){const today=new Date().toDateString(),sessions=data.sessions;$('todayCount').textContent=sessions.filter(s=>new Date(s.date).toDateString()===today).length;$('streak').textContent=calcStreak(sessions)+' 🔥';$('xp').textContent=data.xp;$('totalXp').textContent=data.xp;const level=Math.floor(data.xp/100)+1,into=data.xp%100;$('level').textContent=level;$('xpFill').style.width=into+'%';$('xpHint').textContent=(100-into)+' XP to level '+(level+1);$('monName').textContent=data.companionName+' ♡';$('monImage').src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+data.companion+'.png';$('history').innerHTML='';if(!sessions.length){$('history').innerHTML='<div class="empty">Your first adventure is waiting 🌷</div>'}else sessions.slice(0,12).forEach(s=>{const row=document.createElement('div');row.className='session';const left=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small'),right=document.createElement('div');strong.textContent=s.subject;small.textContent=new Date(s.date).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});left.append(strong,small);right.className='duration';right.textContent=s.minutes+' min · +'+s.xp+' XP';row.append(left,right);$('history').append(row)});const totalMinutes=sessions.reduce((n,x)=>n+(Number(x.minutes)||0),0),inv=data.ballInventory||{};const milestones=[['🌱','First steps','Complete 1 study session',sessions.length>=1],['⭐','Five sessions','Complete 5 study sessions',sessions.length>=5],['🏅','Focus pro','Complete 20 study sessions',sessions.length>=20],['⏳','Ten-hour club','Study for 10 hours total',totalMinutes>=600],['⬆','Level up','Reach level 2',data.xp>=100],['🔥','Three-day streak','Study on 3 consecutive days',calcStreak(sessions)>=3],['🌙','Week of wonder','Study on 7 consecutive days',calcStreak(sessions)>=7],['🎉','First catch','Catch your first Pokémon',data.caught.length>=1],['📚','Pokédex explorer','Catch 25 Pokémon',data.caught.length>=25],['🔵','Ball collector','Earn a Great Ball',Number(inv.great||0)>0],['🟣','Legendary luck','Earn a Master Ball',Number(inv.master||0)>0]];$('badges').innerHTML=milestones.map(([emoji,name,desc,earned])=>'<span class="achievement '+(earned?'':'locked')+'" title="'+desc+'">'+(earned?emoji:'🔒')+' '+name+'</span>').join('')}function tick(){remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));$('clock').textContent=fmt(remaining);$('progress').style.width=((duration*60-remaining)/(duration*60)*100)+'%';if(remaining<=0){stop();record(true);toast('Session complete! You earned XP! ✨');$('status').textContent='YOU DID IT, TRAINER! 🎉';$('timerHint').textContent='Your Pokémon is proud of you. Take a little break!'}}function start(){if(running)return;endAt=Date.now()+remaining*1000;running=true;$('start').textContent='Pause';$('status').textContent='TRAINER, YOU GOT THIS ♡';$('timerHint').textContent='One question, one page, one step at a time.';interval=setInterval(tick,250)}function stop(){running=false;clearInterval(interval);interval=null;$('start').textContent='START TRAINING'}function record(completed=false){const elapsed=completed?duration:Math.floor((duration*60-remaining)/60);if(elapsed<1)return false;const xp=Math.max(1,elapsed),subject=$('subject').value;data.sessions.unshift({subject,minutes:elapsed,xp,date:new Date().toISOString()});data.xp+=xp;
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}function setDuration(m){if(running)return toast('Pause your training first ♡');duration=m;remaining=m*60;$('clock').textContent=fmt(remaining);$('progress').style.width='0%';document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',Number(b.dataset.min)===m));$('timerHint').textContent=m+' minutes. You can do this, trainer!'}function calcStreak(sessions){const dates=new Set(sessions.map(s=>new Date(s.date).toDateString()));let d=new Date();if(!dates.has(d.toDateString()))d.setDate(d.getDate()-1);let n=0;while(dates.has(d.toDateString())&&n<366){n++;d.setDate(d.getDate()-1)}return n}function render(){const peek=document.querySelector('.partner-peek'),peekName=document.querySelector('.partner-peek-name');if(peek)peek.src=$('monImage').src;if(peekName)peekName.textContent=$('monName').textContent;const today=new Date().toDateString(),sessions=data.sessions;$('todayCount').textContent=sessions.filter(s=>new Date(s.date).toDateString()===today).length;$('streak').textContent=calcStreak(sessions)+' 🔥';$('xp').textContent=data.xp;$('totalXp').textContent=data.xp;const level=Math.floor(data.xp/100)+1,into=data.xp%100;$('level').textContent=level;$('xpFill').style.width=into+'%';$('xpHint').textContent=(100-into)+' XP to level '+(level+1);$('monName').textContent=data.companionName+' ♡';$('monImage').src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+data.companion+'.png';$('history').innerHTML='';if(!sessions.length){$('history').innerHTML='<div class="empty">Your first adventure is waiting 🌷</div>'}else sessions.slice(0,12).forEach(s=>{const row=document.createElement('div');row.className='session';const left=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small'),right=document.createElement('div');strong.textContent=s.subject;small.textContent=new Date(s.date).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});left.append(strong,small);right.className='duration';right.textContent=s.minutes+' min · +'+s.xp+' XP';row.append(left,right);$('history').append(row)});const totalMinutes=sessions.reduce((n,x)=>n+(Number(x.minutes)||0),0),inv=data.ballInventory||{};const milestones=[['🌱','First steps','Complete 1 study session',sessions.length>=1],['⭐','Five sessions','Complete 5 study sessions',sessions.length>=5],['🏅','Focus pro','Complete 20 study sessions',sessions.length>=20],['⏳','Ten-hour club','Study for 10 hours total',totalMinutes>=600],['⬆','Level up','Reach level 2',data.xp>=100],['🔥','Three-day streak','Study on 3 consecutive days',calcStreak(sessions)>=3],['🌙','Week of wonder','Study on 7 consecutive days',calcStreak(sessions)>=7],['🎉','First catch','Catch your first Pokémon',data.caught.length>=1],['📚','Pokédex explorer','Catch 25 Pokémon',data.caught.length>=25],['🔵','Ball collector','Earn a Great Ball',Number(inv.great||0)>0],['🟣','Legendary luck','Earn a Master Ball',Number(inv.master||0)>0]];$('badges').innerHTML=milestones.map(([emoji,name,desc,earned])=>'<span class="achievement '+(earned?'':'locked')+'" title="'+desc+'">'+(earned?emoji:'🔒')+' '+name+'</span>').join('')}function tick(){remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));$('clock').textContent=fmt(remaining);$('progress').style.width=((duration*60-remaining)/(duration*60)*100)+'%';if(remaining<=0){stop();record(true);toast('Session complete! You earned XP! ✨');$('status').textContent='YOU DID IT, TRAINER! 🎉';$('timerHint').textContent='Your Pokémon is proud of you. Take a little break!'}}function start(){if(running)return;endAt=Date.now()+remaining*1000;running=true;$('start').textContent='Pause';$('status').textContent='TRAINER, YOU GOT THIS ♡';$('timerHint').textContent='One question, one page, one step at a time.';interval=setInterval(tick,250)}function stop(){running=false;clearInterval(interval);interval=null;$('start').textContent='START TRAINING'}function record(completed=false){const elapsed=completed?duration:Math.floor((duration*60-remaining)/60);if(elapsed<1)return false;const xp=Math.max(1,elapsed),subject=$('subject').value;data.sessions.unshift({subject,minutes:elapsed,xp,date:new Date().toISOString()});data.xp+=xp;
  data.ballInventory??={poke:data.balls||0,great:0,ultra:0,master:0};
  data.ballInventory.poke=(data.ballInventory.poke||0)+1;data.balls=data.ballInventory.poke;
  const completedCount=data.sessions.length;
@@ -805,6 +968,59 @@ async function playSound(kind){
    src.buffer=buffer;src.loop=true;filter.type='lowpass';filter.frequency.value=1500;gain.gain.value=.48;
    src.connect(filter);filter.connect(gain);gain.connect(master);src.start();nodes.push(src,filter,gain);
    $('soundStatus').textContent='Rain ambience playing';
+   return;
+  }
+  if(kind==='piano'){
+   // Warm felt-piano sound: layered partials, soft attack, natural decay, and a small room reverb.
+   const room=ctx.createConvolver(),roomBuffer=ctx.createBuffer(2,Math.floor(ctx.sampleRate*1.7),ctx.sampleRate);
+   for(let ch=0;ch<2;ch++){
+    const data=roomBuffer.getChannelData(ch);
+    for(let i=0;i<data.length;i++){
+     const fade=Math.pow(1-i/data.length,2.8);
+     data[i]=(Math.random()*2-1)*fade*(ch===0?1:.92);
+    }
+   }
+   room.buffer=roomBuffer;
+   const wet=ctx.createGain();wet.gain.value=.20;room.connect(wet);wet.connect(master);
+   const progression=[
+    {bass:130.81,notes:[261.63,329.63,392,493.88],melody:[659.25,587.33,493.88,392]},
+    {bass:110,notes:[220,261.63,329.63,392],melody:[587.33,523.25,440,392]},
+    {bass:146.83,notes:[293.66,349.23,440,523.25],melody:[698.46,659.25,587.33,523.25]},
+    {bass:98,notes:[196,246.94,293.66,392],melody:[587.33,493.88,440,392]}
+   ];
+   let beat=0,bar=0;
+   const pianoNote=(hz,when,velocity=.7,length=1.35)=>{
+    const out=ctx.createGain(),filter=ctx.createBiquadFilter();
+    filter.type='lowpass';filter.frequency.setValueAtTime(4200,when);filter.frequency.exponentialRampToValueAtTime(1500,when+Math.min(.9,length));
+    out.gain.setValueAtTime(.0001,when);
+    out.gain.linearRampToValueAtTime(.20*velocity,when+.009);
+    out.gain.exponentialRampToValueAtTime(.0001,when+length);
+    filter.connect(out);out.connect(master);out.connect(room);
+    // Inharmonic partials give the notes a struck-string character rather than a pure synth tone.
+    [1,2.01,3.98].forEach((partial,index)=>{
+     const osc=ctx.createOscillator(),level=ctx.createGain();
+     osc.type='sine';osc.frequency.setValueAtTime(hz*partial,when);
+     osc.detune.value=index===1?1.8:-1.2;
+     level.gain.value=[1,.34,.11][index];
+     osc.connect(level);level.connect(filter);
+     osc.start(when);osc.stop(when+length+.04);
+     nodes.push(osc,level);
+    });
+    nodes.push(filter,out);
+   };
+   const playBeat=()=>{
+    if(audio!==state||ctx.state!=='running')return;
+    const now=ctx.currentTime,part=progression[bar%progression.length];
+    if(beat===0)pianoNote(part.bass,now,.38,2.0);
+    const noteIndex=beat%4;
+    pianoNote(part.notes[noteIndex],now,.72,1.45);
+    if(beat===1||beat===3)pianoNote(part.melody[(beat+bar)%4],now+.035,.48,1.05);
+    beat++;
+    if(beat>=8){beat=0;bar++}
+   };
+   playBeat();
+   state.timer=setInterval(playBeat,390);
+   $('soundStatus').textContent='Warm piano playing · soft keys & room reverb';
    return;
   }
   const isLofi=kind==='lofi';

@@ -16,3 +16,6 @@ No purchases or paid mechanics are included.
 ## Mobile and desktop
 
 PokéStudy is designed to work on phones, tablets, and desktop browsers. On smaller screens, the dashboard stacks into a single column and controls are sized for touch. Your save data is stored locally in the browser on each device, so use the Backup and Restore controls in the Adventure Log to move progress between devices.
+
+## Visual theme
+The interface uses a Poké Ball red, Pokédex navy, route green, and warm cream palette, with game-inspired panels and status bars.

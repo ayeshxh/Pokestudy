@@ -31,3 +31,6 @@ The app now has dedicated Timer, My Pokémon, Pokédex, Adventure, and Sound Lab
 
 ## Pokémon Center atmosphere
 The interface uses a warm, lived-in Pokémon Center-inspired palette and trainer navigation. It is a fan-made study tool and is not affiliated with Pokémon or Nintendo.
+
+## Pokémon Center world pass
+Refined the room-like background, stronger trainer navigation, high-contrast Pokédex display, clickable Adventure Mode shortcut, and more audible lo-fi/piano soundscapes.

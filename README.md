@@ -28,3 +28,6 @@ The app has separate Timer, My Team, Pokédex, Adventure, and Sound tabs. Sounds
 
 ## Trainer HQ update
 The app now has dedicated Timer, My Pokémon, Pokédex, Adventure, and Sound Lab tabs; an immersive full-screen timer; a broader starter subject list with custom subjects; and a browser audio test control. Sound playback requires the browser to allow audio and the device volume to be on.
+
+## Pokémon Center atmosphere
+The interface uses a warm, lived-in Pokémon Center-inspired palette and trainer navigation. It is a fan-made study tool and is not affiliated with Pokémon or Nintendo.

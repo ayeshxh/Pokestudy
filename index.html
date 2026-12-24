@@ -388,6 +388,122 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
  .top .sub{font-size:9px;line-height:1.4}
 }
 
+
+/* Pokémon Center atmosphere: warm interiors, blue equipment, green route accents, and lived-in details. */
+:root{
+ --center-blue:#3c7192;--center-deep:#193d5a;--center-teal:#74b6bd;
+ --center-cream:#f7efd9;--center-paper:#fff9e9;--center-red:#dc4b50;
+ --center-green:#6d9e69;--center-gold:#edc45e;
+}
+body{
+ background:
+  radial-gradient(ellipse at 50% -12%,#ffffffc9 0 17%,transparent 48%),
+  radial-gradient(ellipse at 4% 22%,#a9d7e4 0 0.8%,transparent 22%),
+  radial-gradient(ellipse at 96% 16%,#c7dfa9 0 1%,transparent 24%),
+  linear-gradient(160deg,#c4e0e9 0%,#e1eddf 38%,#f4e5c6 100%);
+ background-attachment:fixed;
+ color:#1d3851;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;
+ background-image:linear-gradient(90deg,#fff 1px,transparent 1px),linear-gradient(#fff 1px,transparent 1px);
+ background-size:44px 44px;
+}
+.top{
+ background:linear-gradient(110deg,#fff9e9 0%,#e8f3e8 55%,#d8edf0 100%);
+ border:3px solid var(--center-deep);border-bottom:6px solid #17344c;
+ box-shadow:0 7px 0 #193d5a30;
+}
+.brand{color:#d9434c;text-shadow:1px 2px 0 #fff;font-size:32px}
+.brand-ball{width:33px;height:33px}
+.top .sub{color:#b63f45;font-weight:900;letter-spacing:1px}
+.trainer-tabs{
+ background:linear-gradient(90deg,#183c58,#326987 52%,#24546c);
+ border:3px solid #15344c;border-bottom:6px solid #102b40;
+ box-shadow:0 8px 0 #193d5a38;
+}
+.trainer-tab{
+ background:linear-gradient(#fff9e8,#eee4cb);
+ color:#24445e;border:2px solid #9db9c3;border-bottom:5px solid #6b8b9a;
+ box-shadow:inset 0 1px 0 #fff;border-radius:9px;
+}
+.trainer-tab.active{
+ background:linear-gradient(#ffe88d,#f2c24d);color:#243d55;
+ border-color:#fff1b5;border-bottom-color:#b4872c;
+ box-shadow:inset 0 0 0 2px #fff8d9,0 2px 0 #102b4033;
+}
+.trainer-view{position:relative}
+.view-heading{
+ background:linear-gradient(105deg,#fff0c9,#e0f0dd 58%,#d8edf1);
+ border:3px solid #648a83;border-bottom:6px solid #426e69;
+ box-shadow:0 5px 0 #183b5730;
+}
+.view-heading h2{color:#1c3f59}
+.view-chip{background:#1e4a68;border:1px solid #82b8bf;color:#f8f1db}
+#view-timer .timer-card{
+ background:
+  radial-gradient(circle at 86% 17%,#d2e9e5 0 9%,transparent 9.5%),
+  linear-gradient(145deg,#fff9e8,#d9edf3);
+ border:4px solid #214963;border-bottom:8px solid #17374e;
+ box-shadow:0 9px 0 #183c5738,0 18px 34px #17374e22;
+}
+#view-timer .timer-card:before{
+ content:"";position:absolute;left:0;right:0;top:0;height:11px;
+ background:linear-gradient(90deg,#e44b50 0 46%,#193d5a 46% 54%,#fff9e9 54%);
+}
+#view-timer .timer-card:after{
+ content:"POKÉMON TRAINER · FOCUS MODE";
+ display:block;width:max-content;margin:12px auto 0;padding:6px 13px;
+ color:#fdf6df;background:#214963;border:2px solid #78aeb6;
+ border-radius:5px;font:900 10px ui-monospace,monospace;letter-spacing:1px;
+}
+#view-timer .timer{color:#183d5a;text-shadow:2px 3px 0 #bcd8e2}
+#view-timer .settings{
+ background:linear-gradient(140deg,#fff8e7,#e5f0df);
+ border:3px solid #739b83;border-bottom:7px solid #52795f;
+ box-shadow:0 7px 0 #183c5728;
+}
+#view-timer .preset{background:#e7f1f1;border:2px solid #9abdc1;color:#244b64}
+#view-timer .preset.active{background:#ffdf79;border-color:#bd963d;color:#273e55}
+#view-team .team-showcase{
+ background:
+  radial-gradient(circle at 80% 20%,#fff4c9 0 12%,transparent 12.5%),
+  linear-gradient(120deg,#d5ebd2,#f6f0d7 55%,#cce6e8);
+ border:4px solid #528a68;border-bottom:8px solid #376d50;
+ box-shadow:0 8px 0 #1a405c2b;
+}
+#view-team .team-note{
+ margin-top:15px;padding:18px;border:2px solid #83a9a0;border-bottom:5px solid #557e78;
+ border-radius:14px;background:linear-gradient(120deg,#fff9e8,#dceef0);
+ display:flex;align-items:center;gap:14px;color:#294a60;
+}
+#view-team .team-note>span{font-size:34px}
+#view-team .team-note strong{font:900 12px ui-monospace,monospace;letter-spacing:1px}
+#view-team .team-note p{margin:4px 0 0;color:#657d83}
+#view-dex .dex-launch-card{
+ background:linear-gradient(120deg,#e5f1eb,#fff3d6);
+ border:3px solid #4b7790;border-bottom:7px solid #294e68;
+ box-shadow:0 8px 0 #193d5a2b;
+}
+.dex-device{background:#d94b50;border:4px solid #263e56;box-shadow:inset 0 0 0 3px #f7d9bd,0 7px 0 #9f333c}
+.dex-device-screen{background:#173b50;color:#d8f0d9;border:3px solid #8cb7ad}
+#view-adventure .stats .stat{border:2px solid #8eacb3!important;border-bottom:5px solid #638b92!important}
+#view-adventure .history{background:#fff8e7;border:3px solid #bd9a50;border-bottom:7px solid #967537}
+#view-sound .music{
+ background:linear-gradient(130deg,#d9edf0,#f8efd7);
+ border:3px solid #668f9a;border-bottom:7px solid #416c78;
+}
+#view-sound .music-option{background:#fff8e8;border:2px solid #9bb8bc;color:#25485f}
+#view-sound .music-option.active{background:#ffdf78;border-color:#b78e34}
+#fullscreenTimer{background:#214963;color:#fff9e9;border:2px solid #83b7bd;border-bottom:5px solid #15364d}
+.companion{border:2px solid #6c9b70;border-bottom:6px solid #4b7c55}
+@media(max-width:650px){
+ .trainer-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .trainer-tab{min-width:0;padding:12px 7px}
+ .brand{font-size:27px}
+ .top .sub{font-size:9px;line-height:1.4}
+}
+
 </style></head>
 <body>
 <div class="starter-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -482,7 +598,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
  nav.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)activate(b.dataset.tab)});
  try{const saved=sessionStorage.getItem('pokeStudy.activeTab');if(tabs.some(t=>t[0]===saved))activate(saved)}catch{}
 })();
-setupTrainerTabs(); // Activate the tabbed trainer interface.
 
 const POKEMON=[
 {id:1,name:'Bulbasaur',region:'Kanto',type:'Grass / Poison'},{id:4,name:'Charmander',region:'Kanto',type:'Fire'},{id:7,name:'Squirtle',region:'Kanto',type:'Water'},

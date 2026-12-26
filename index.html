@@ -831,6 +831,17 @@ main.wrap{max-width:1320px}
 #trainerGrid .starter-choice{min-height:190px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
 #trainerGrid .starter-choice strong{font-size:16px}
 #trainerGrid .starter-choice small{text-align:center;max-width:140px}
+/* Clear, unmistakable trainer selection feedback */
+#trainerGrid .starter-choice{position:relative;isolation:isolate;border:2px solid #d9e5df;border-radius:18px;background:linear-gradient(160deg,#fffdf5,#f4fbf5);color:#234e68;box-shadow:0 3px 0 #c7d9d0;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;cursor:pointer;outline:none}
+#trainerGrid .starter-choice:hover{transform:translateY(-4px);border-color:#78b89b;box-shadow:0 7px 0 #c7d9d0,0 12px 22px #234e6820}
+#trainerGrid .starter-choice:focus-visible{outline:4px solid #f2c85b;outline-offset:3px}
+#trainerGrid .starter-choice.selected{border:4px solid #e2ad35;background:linear-gradient(155deg,#fff3c7 0%,#e4f6e9 100%);box-shadow:0 0 0 4px #f4d77b88,0 7px 0 #c99b39,0 14px 28px #234e6830;transform:translateY(-5px) scale(1.025);z-index:2}
+#trainerGrid .starter-choice.selected::after{content:'✓ SELECTED';position:absolute;top:9px;right:8px;padding:5px 8px;border-radius:20px;background:#246b53;color:#fff;font:900 9px/1 ui-monospace,monospace;letter-spacing:.6px;box-shadow:0 2px 7px #173a4b33}
+#trainerGrid .starter-choice.selected .trainer-portrait{filter:drop-shadow(0 0 8px #e5b73f) drop-shadow(0 5px 3px #17394b44);transform:scale(1.09)}
+#trainerGrid .trainer-portrait{transition:transform .18s ease,filter .18s ease}
+#trainerGrid .starter-choice.selected strong{color:#174f3d}
+#trainerGrid .starter-choice.selected small{color:#557967}
+#confirmTrainer:not(:disabled){box-shadow:0 0 0 3px #e8c85d55,0 6px 14px #d88eb244}
 .trainer-fallback{font-size:42px;line-height:112px;height:112px}
 .trainer-identity{display:flex;align-items:center;gap:10px;padding:7px 12px;margin:8px 0;border:2px solid #2a5870;border-radius:12px;background:linear-gradient(90deg,#fff8df,#e4f5ef);width:max-content;max-width:100%;box-shadow:0 3px 0 #234e68}
 .trainer-identity-label{font:800 10px monospace;letter-spacing:1.2px;color:#587386}
@@ -2241,11 +2252,11 @@ function openTrainerPicker(){
  const grid=$('trainerGrid');grid.innerHTML='';
  TRAINERS.forEach(t=>{
   const card=document.createElement('button');card.type='button';card.className='starter-choice'+(pendingTrainer.id===t.id?' selected':'');
-  card.innerHTML='<img class="trainer-portrait" src="https://play.pokemonshowdown.com/sprites/trainers/'+t.id+'.png" alt="'+t.name+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><span class="trainer-fallback" style="display:none">'+t.emoji+'</span><strong>'+t.name+'</strong><small>'+t.role+'</small>';
-  card.addEventListener('click',()=>{pendingTrainer=t;grid.querySelectorAll('.starter-choice').forEach(x=>x.classList.remove('selected'));card.classList.add('selected');$('confirmTrainer').disabled=false;$('confirmTrainer').textContent='Choose '+t.name+' ♡'});
+  card.setAttribute('aria-pressed',pendingTrainer.id===t.id?'true':'false');card.innerHTML='<img class="trainer-portrait" src="https://play.pokemonshowdown.com/sprites/trainers/'+t.id+'.png" alt="'+t.name+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><span class="trainer-fallback" style="display:none">'+t.emoji+'</span><strong>'+t.name+'</strong><small>'+t.role+'</small>';
+  card.addEventListener('click',()=>{pendingTrainer=t;grid.querySelectorAll('.starter-choice').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});card.classList.add('selected');card.setAttribute('aria-pressed','true');$('confirmTrainer').disabled=false;$('confirmTrainer').textContent='Confirm '+t.name+' as my trainer ♡'});
   grid.append(card);
  });
- $('confirmTrainer').disabled=false;$('confirmTrainer').textContent='Choose '+pendingTrainer.name+' ♡';$('trainerOverlay').classList.add('open');
+ $('confirmTrainer').disabled=false;$('confirmTrainer').textContent='Confirm '+pendingTrainer.name+' as my trainer ♡';$('trainerOverlay').classList.add('open');
 }
 $('confirmTrainer').addEventListener('click',()=>{
  data.trainerId=pendingTrainer.id;data.trainerName=pendingTrainer.name;data.trainerChosen=true;save();render();renderTrainerHud();

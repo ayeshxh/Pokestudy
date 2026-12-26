@@ -1,42 +1,66 @@
-# PokéStudy
+# PokéStudy — updated test build
 
-A pastel Pokémon-themed study timer with subject-based encounters, a National Pokédex, study XP, streaks, achievements, a catching minigame, and save-file backup/restore.
+A Pokémon-inspired study companion. This is a **test build**; keep the original live site untouched until the test version has been checked.
 
-## Publish with GitHub Pages
-1. Create a public GitHub repository.
-2. Upload `index.html` (and this README) to the repository root.
-3. Open **Settings → Pages**.
-4. Choose **Deploy from a branch**, select **main** and **/(root)**, then click **Save**.
-5. Wait for GitHub Pages to publish your site and share the resulting URL.
+## What's updated in this build
 
-An internet connection is needed for PokéAPI data and official Pokémon artwork. Progress is stored in the browser on each device; use **Backup** and **Restore** in the Adventure Log to move it. Restoring replaces progress currently stored in that browser.
+- Timer progress bar with elapsed/remaining time and completion percentage.
+- First-run onboarding now requires choosing a trainer and a starter Pokémon; choices are saved in the local profile.
+- Animated Pokédex opening: the device lid flips open, a scan-light sweeps across the screen, and the species profile reveals itself each time a profile is opened.
+- A short, original electronic Pokédex-style opening sound (not the copyrighted Pokémon theme).
+- Clickable Pokémon entries with expanded species profiles:
+  - Official artwork, Pokédex number and name
+  - Types, abilities, height and weight
+  - English Pokédex description and habitat where available
+  - Base stats
+  - Evolution-family chain
+  - Seen/caught status
 
-No purchases or paid mechanics are included.
+Pokédex profile information is fetched from PokéAPI, so an internet connection is required. Some species may have incomplete habitat or evolution information in the source data.
 
-## Mobile and desktop
+## Existing app features retained
 
-PokéStudy is designed to work on phones, tablets, and desktop browsers. On smaller screens, the dashboard stacks into a single column and controls are sized for touch. Your save data is stored locally in the browser on each device, so use the Backup and Restore controls in the Adventure Log to move progress between devices.
+The build retains the existing study timer, subjects, trainer XP, encounter/catching flow, Poké Balls, companion selection, Pokédex collection, study history, streaks, badges, sound area, and local backup/restore.
 
-## Visual theme
-The interface uses a Poké Ball red, Pokédex navy, route green, and warm cream palette, with game-inspired panels and status bars.
+## Important: what is not implemented yet
 
-## Game-inspired interface
-The visual system uses a trainer HUD, battle-style focus timer, partner Pokémon card, XP bar, and Pokédex-inspired red casing with a dark display.
+This build does **not** yet implement full turn-based Pokémon battles, individual Pokémon XP/evolution progression, trainer-character battle representation, a rewards/Bag interface, or automatic cloud synchronisation. Those require additional gameplay and data-model work and should be developed and tested as separate milestones. The scenery has not been replaced with an explorable RPG world.
 
-## Navigation and sound
-The app has separate Timer, My Team, Pokédex, Adventure, and Sound tabs. Soundscapes use the browser Web Audio API and begin after a user taps a sound option; browser audio permissions and device volume still apply.
+## Publish to the test GitHub Pages site
 
-## Trainer HQ update
-The app now has dedicated Timer, My Pokémon, Pokédex, Adventure, and Sound Lab tabs; an immersive full-screen timer; a broader starter subject list with custom subjects; and a browser audio test control. Sound playback requires the browser to allow audio and the device volume to be on.
+1. Open the separate test repository (not the live PokéStudy repository).
+2. Upload `index.html` and `README.md` to the repository root, replacing the existing test files.
+3. Commit the changes.
+4. Open **Settings → Pages** and confirm the test branch and `/(root)` are selected.
+5. Wait for GitHub Pages to deploy, then hard-refresh the test URL.
 
-## Pokémon Center atmosphere
-The interface uses a warm, lived-in Pokémon Center-inspired palette and trainer navigation. It is a fan-made study tool and is not affiliated with Pokémon or Nintendo.
+## Save-data safety
 
-## Pokémon Center world pass
-Refined the room-like background, stronger trainer navigation, high-contrast Pokédex display, clickable Adventure Mode shortcut, and more audible lo-fi/piano soundscapes.
+The app's existing browser save key and legacy save structure are retained. This build does not intentionally clear or replace local progress. Before testing any version, use PokéStudy's Backup/Export function and keep the downloaded JSON somewhere safe.
 
-## Warm piano sound
-The piano soundscape now uses layered harmonic partials, a soft struck attack, a decaying envelope, arpeggiated chords, and a subtle generated room reverb.
+Cloud saves are not automatically merged by this update. Do not manually edit Firestore documents or overwrite the live site as part of this test.
 
-## Pokémon Center room redesign
-The Timer tab is presented as a Kanto Pokémon Center interior with a wall sign, window, healing station, service counter, in-world focus terminal, and a partner nook. The timer and settings remain interactive controls.
+## Requirements
+
+- A modern browser.
+- Internet access for PokéAPI data and Pokémon artwork.
+- Audio starts only after the user clicks a Pokédex entry, due to browser autoplay restrictions.
+
+PokéStudy is an unofficial fan-made study project and is not affiliated with Nintendo, Game Freak, or The Pokémon Company.
+
+
+## PokéStudy progression update
+
+- Trainer XP remains separate from individual Pokémon XP.
+- Study-session XP is awarded to the currently selected study partner.
+- Existing profiles are migrated with an empty individual Pokémon XP ledger; previous trainer XP is preserved and is not silently reassigned to a Pokémon.
+- The interface has a refreshed Pokémon Center-inspired visual theme. This build does not yet include the planned turn-based battle engine or branching evolution choices.
+
+
+## Battle Stadium and Pokédex device update
+
+- Wild encounters now include a **View in Pokédex first** option. The encounter remains open behind the profile; previewing it does not spend a ball or dismiss the encounter.
+- Pokédex species profiles now open in a two-panel, red clamshell device interface with a hinge, status LEDs, left artwork screen and right information screen.
+- Added a Battle tab with a playable turn-based practice battle, selectable caught-Pokémon squad (up to three), move buttons, HP bars, switching, type effectiveness, AI rival turns and victory rewards.
+- Battle rewards add Trainer XP, individual Pokémon XP and Poké Balls. Battle state itself is temporary; owned Pokémon and progression are saved in the existing profile.
+- This is a first playable battle implementation; it is not yet a full competitive Pokémon simulator.

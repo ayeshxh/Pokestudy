@@ -1417,6 +1417,7 @@ body:before{
 @keyframes psBattleFade{to{opacity:0;transform:scale(.98)}}
 </style>
 
+<meta name="pokestudy-version" content="62">
 </head>
 <body>
 <button class="help-menu-trigger" id="helpMenuTrigger" type="button" aria-expanded="false" aria-controls="trainerGuide">☰ <span>TRAINER GUIDE</span></button>
@@ -2171,44 +2172,62 @@ function resetCatchAnimation(){
  ball.className='throw-ball';stage.classList.remove('captured','break-free','teammate-caught');flash.classList.remove('show');
  $('wildImage').style.opacity='1';
 }
+async function runMotion(el,keyframes,options={}){
+ if(!el)return;
+ el.getAnimations().forEach(a=>a.cancel());
+ const animation=el.animate(keyframes,{duration:options.duration||600,easing:options.easing||'ease-in-out',fill:options.fill||'forwards',iterations:options.iterations||1});
+ try{await animation.finished}catch(e){}
+}
 $('throwBall').addEventListener('click',async()=>{
  const p=data.pendingEncounter;if(!p||catchAnimationRunning)return;const inv=inventory(),ballType=data.selectedBall||'poke';if((inv[ballType]||0)<1)return;
  catchAnimationRunning=true;
- const btn=$('throwBall'),leave=$('leaveEncounter'),ball=$('throwBallSprite'),stage=$('wildStage'),flash=$('captureFlash');
+ const btn=$('throwBall'),leave=$('leaveEncounter'),ball=$('throwBallSprite'),stage=$('wildStage'),flash=$('captureFlash'),mon=$('wildImage');
  btn.disabled=true;leave.disabled=true;inv[ballType]--;data.balls=inv.poke||0;save();renderBallInventory();
  $('catchMessage').textContent='You threw a Poké Ball…';
  resetCatchAnimation();
- // The ball travels into the Pokémon and disappears at impact.
- ball.classList.add('fly');await wait(600);
- ball.className='throw-ball';flash.classList.add('show');stage.classList.add('captured');
- $('catchMessage').textContent='The Poké Ball clicked shut…';
- await wait(500);
- $('catchMessage').textContent='…';
- // PokeAPI capture_rate ranges from 1–255. Lower values mean harder catches.
+ // Use the Web Animations API so the throw is not dependent on competing CSS class rules.
+ ball.style.display='block';ball.style.visibility='visible';ball.style.opacity='1';ball.style.left='calc(50% - 22px)';ball.style.bottom='-58px';ball.style.transform='translateY(0) scale(.75)';
+ await runMotion(ball,[
+  {bottom:'-58px',opacity:0,transform:'translateY(28px) scale(.55) rotate(0deg)'},
+  {offset:.18,opacity:1},
+  {bottom:'78px',opacity:1,transform:'translateY(0) scale(.9) rotate(540deg)'}
+ ],{duration:680,easing:'cubic-bezier(.18,.72,.25,1)'});
+ ball.style.opacity='0';ball.style.bottom='78px';ball.style.transform='scale(.9)';
+ flash.classList.add('show');
+ $('catchMessage').textContent='The Poké Ball opened!';
+ await runMotion(mon,[
+  {opacity:1,transform:'scale(1)'},
+  {offset:.45,opacity:.9,transform:'scale(.55)'},
+  {opacity:0,transform:'scale(.06)'}
+ ],{duration:720,easing:'cubic-bezier(.2,.75,.25,1)'});
+ mon.style.opacity='0';
+ $('catchMessage').textContent='The Pokémon is inside…';
+ await wait(250);
  const speciesRate=Number(p.captureRate??45);
  const baseCatchRate=Math.max(.08,Math.min(.88,.18+(speciesRate/255)*.70));
  const catchRate=ballType==='master'?1:Math.min(.98,baseCatchRate*(BALLS[ballType]?.mult||1));
  const success=Math.random()<catchRate;
+ // Ball settles visibly in the centre of the stage before the shake sequence.
+ ball.style.opacity='1';ball.style.display='block';ball.style.bottom='18px';ball.style.left='calc(50% - 19px)';ball.style.width='38px';ball.style.height='38px';
+ await runMotion(ball,[{transform:'scale(1.3)',boxShadow:'0 0 0 12px #fff9'},{transform:'scale(.92)',boxShadow:'0 3px 8px #54405a55'}],{duration:420});
  if(success){
-  ball.className='throw-ball contained';await wait(350);
-  for(let i=0;i<3;i++){ball.className='throw-ball contained shake';await wait(480)}
-  ball.className='throw-ball contained';await wait(550);
+  $('catchMessage').textContent='The Poké Ball is shaking…';
+  for(let i=0;i<3;i++)await runMotion(ball,[{transform:'translateX(0) rotate(0)'},{transform:'translateX(-9px) rotate(-18deg)'},{transform:'translateX(9px) rotate(18deg)'},{transform:'translateX(-7px) rotate(-13deg)'},{transform:'translateX(7px) rotate(13deg)'},{transform:'translateX(0) rotate(0)'}],{duration:520});
   const already=data.caught.includes(p.id);data.caught=Array.from(new Set([...data.caught,p.id]));if(Number(data.starterRosterId)===Number(p.id)){data.starterCaughtIds??=[];data.starterCaughtIds=Array.from(new Set([...data.starterCaughtIds,Number(p.id)]));}
   data.pendingEncounter=null;save();
   $('catchMessage').textContent='✨ GOTCHA! '+p.name+' was caught! ✨';
-  stage.classList.add('teammate-caught');ball.className='throw-ball contained';
+  stage.classList.add('teammate-caught');ball.style.opacity='1';ball.style.display='block';ball.style.bottom='18px';ball.style.left='calc(50% - 19px)';
   leave.textContent='Close';btn.textContent='CAUGHT!';btn.disabled=true;
-  $('encounterTitle').textContent='A new teammate!';
-  $('encounterContext').textContent=already?'You met '+p.name+' again.':p.name+' has joined your collection.';
-  toast(already?p.name+' — another lovely encounter!':p.name+' was added to your Pokédex!');
-  renderDexCount();
+  $('encounterTitle').textContent='A new teammate!';$('encounterContext').textContent=already?'You met '+p.name+' again.':p.name+' has joined your collection.';
+  await runMotion(ball,[{transform:'scale(.92)'},{transform:'scale(1.12)'},{transform:'scale(.92)'}],{duration:500});
+  toast(already?p.name+' — another lovely encounter!':p.name+' was added to your Pokédex!');renderDexCount();
  }else{
-  ball.className='throw-ball hit';await wait(160);stage.classList.remove('captured');stage.classList.add('break-free');
-  $('catchMessage').textContent=p.name+' broke free!';await wait(260);ball.className='throw-ball returning';await wait(640);ball.className='throw-ball';
+  $('catchMessage').textContent=p.name+' is trying to break free…';
+  await runMotion(ball,[{transform:'scale(.92)'},{transform:'scale(1.35)',opacity:.25,filter:'brightness(1.8)'},{transform:'scale(1.7)',opacity:0}],{duration:380,easing:'ease-out'});
+  await runMotion(mon,[{opacity:0,transform:'scale(.06)'},{offset:.35,opacity:.45,transform:'scale(.45)'},{opacity:1,transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:720,easing:'ease-out'});
+  mon.style.opacity='1';ball.style.opacity='0';ball.style.bottom='-58px';ball.style.left='calc(50% - 22px)';ball.style.width='44px';ball.style.height='44px';
   $('catchMessage').textContent=p.name+' broke free! '+((p.legendary||p.mythical)?'Legendary Pokémon are tough catches. Keep trying!':'Try again, trainer.');
-  $('wildImage').style.opacity='1';resetCatchAnimation();
-  renderBallInventory();
-  save();
+  renderBallInventory();save();
  }
  leave.disabled=false;catchAnimationRunning=false;
 });
@@ -2591,9 +2610,13 @@ async function battleCaptureCinematic(mon,success){
  const overlay=document.createElement('div');overlay.className='battle-capture-overlay';
  overlay.innerHTML=`<section class="battle-capture-card"><div class="ps-choice-eyebrow">VICTORY REWARD</div><h2>${success?'A new teammate!':'Almost had it!'}</h2><div class="battle-capture-stage"><img class="battle-capture-pokemon" src="${ART(mon.id)}" alt="${mon.name}"><div class="battle-capture-ball" aria-label="Poké Ball"><i></i></div><div class="battle-capture-sparkle">✦</div></div><p class="battle-capture-result">The Poké Ball is flying…</p></section>`;
  document.body.append(overlay);const stage=overlay.querySelector('.battle-capture-stage'),pokemon=overlay.querySelector('.battle-capture-pokemon'),ball=overlay.querySelector('.battle-capture-ball'),result=overlay.querySelector('.battle-capture-result'),title=overlay.querySelector('h2');
- await wait(120);ball.classList.add('battle-ball-fly');await wait(650);ball.classList.remove('battle-ball-fly');ball.classList.add('battle-ball-impact');pokemon.classList.add('battle-pokemon-absorbed');result.textContent='A beam of light pulls '+mon.name+' inside!';await wait(650);pokemon.style.opacity='0';ball.classList.remove('battle-ball-impact');ball.classList.add('battle-ball-grounded');
- if(success){result.textContent='The Poké Ball is shaking…';for(let i=0;i<3;i++){ball.classList.remove('battle-ball-shake');void ball.offsetWidth;ball.classList.add('battle-ball-shake');await wait(520)}ball.classList.remove('battle-ball-shake');ball.classList.add('battle-ball-locked');title.textContent='GOTCHA!';result.textContent=mon.name+' was caught and joined your team!';stage.classList.add('battle-capture-success');await wait(1750);}
- else{result.textContent=mon.name+' is trying to break free…';ball.classList.add('battle-ball-burst');await wait(420);pokemon.style.opacity='1';pokemon.classList.remove('battle-pokemon-absorbed');pokemon.classList.add('battle-pokemon-escape');title.textContent='It broke free!';result.textContent=mon.name+' escaped the Poké Ball. Keep training, trainer!';await wait(1650);}
+ await wait(180);
+ await runMotion(ball,[{opacity:0,transform:'translateY(70px) scale(.5) rotate(0)'},{offset:.18,opacity:1},{opacity:1,transform:'translateY(-75px) scale(.9) rotate(540deg)'}],{duration:700,easing:'cubic-bezier(.18,.72,.25,1)'});
+ result.textContent='A beam of light pulls '+mon.name+' inside!';
+ await runMotion(pokemon,[{opacity:1,transform:'scale(1)'},{offset:.5,opacity:.75,transform:'scale(.35)'},{opacity:0,transform:'scale(.03)'}],{duration:700,easing:'ease-in'});pokemon.style.opacity='0';
+ await runMotion(ball,[{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:400});
+ if(success){result.textContent='The Poké Ball is shaking…';for(let i=0;i<3;i++)await runMotion(ball,[{transform:'rotate(0)'},{transform:'translateX(-9px) rotate(-20deg)'},{transform:'translateX(9px) rotate(20deg)'},{transform:'translateX(0) rotate(0)'}],{duration:520});title.textContent='GOTCHA!';result.textContent=mon.name+' was caught and joined your team!';stage.classList.add('battle-capture-success');await wait(1700);}
+ else{result.textContent=mon.name+' is trying to break free…';await runMotion(ball,[{transform:'scale(1)',opacity:1},{transform:'scale(1.5)',opacity:0}],{duration:380});await runMotion(pokemon,[{opacity:0,transform:'scale(.05)'},{opacity:1,transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:700,easing:'ease-out'});title.textContent='It broke free!';result.textContent=mon.name+' escaped the Poké Ball. Keep training, trainer!';await wait(1500);}
  overlay.classList.add('battle-capture-fade');await wait(350);overlay.remove();
 }
 

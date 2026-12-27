@@ -1385,7 +1385,7 @@ body:before{
 #encounterOverlay #wildStage #throwBallSprite.contained{display:block!important;opacity:1!important;bottom:16px!important;left:calc(50% - 19px)!important;width:38px!important;height:38px!important;animation:psBallSettle .45s ease-out both!important;}
 #encounterOverlay #wildStage #throwBallSprite.contained.shake{animation:psBallShake .48s ease-in-out 1!important;}
 #encounterOverlay #wildStage #throwBallSprite.returning{animation:psBallReturn .62s ease-in forwards!important;}
-@keyframes psBallFly{0%{bottom:-58px;opacity:0;transform:translateY(30px) scale(.65) rotate(0)}15%{opacity:1}100%{bottom:78px;opacity:1;transform:translateY(0) scale(.9) rotate(540deg)}}
+@keyframes psBallFly{0%{bottom:-58px;opacity:0;transform:translateY(30px) scale(.65) rotate(0)}15%{opacity:1}100%{bottom:78px;opacity:1;transform:translateY(0) scale(.9) rotate(360deg)}}
 @keyframes psBallImpact{0%{transform:scale(1.25)}100%{transform:scale(1)}}
 @keyframes psWildAbsorb{0%{opacity:1;transform:scale(1)}45%{opacity:.9;transform:scale(.55)}100%{opacity:0;transform:scale(.06)}}
 @keyframes psWildEscape{0%,100%{transform:translateX(0) scale(1)}25%,75%{transform:translateX(-12px) scale(1.04)}50%{transform:translateX(12px) scale(1.04)}}
@@ -1407,7 +1407,7 @@ body:before{
 .battle-capture-pokemon.battle-pokemon-escape{animation:psBattleEscape .65s ease-out}
 .battle-capture-stage.battle-capture-success:after{content:"✦  ✧  ✦";position:absolute;inset:15px 0 auto;color:#d9a94d;font-size:25px;letter-spacing:14px;animation:psBattleSpark .8s ease-out infinite;z-index:1}
 .battle-capture-overlay.battle-capture-fade{animation:psBattleFade .35s ease forwards}
-@keyframes psBattleBallFly{0%{opacity:0;transform:translateY(65px) scale(.55) rotate(0)}20%{opacity:1}100%{opacity:1;transform:translateY(-82px) scale(.9) rotate(500deg)}}
+@keyframes psBattleBallFly{0%{opacity:0;transform:translateY(65px) scale(.55) rotate(0)}20%{opacity:1}100%{opacity:1;transform:translateY(-82px) scale(.9) rotate(360deg)}}
 @keyframes psBattleAbsorb{0%{opacity:1;transform:scale(1)}55%{opacity:.8;transform:scale(.35)}100%{opacity:0;transform:scale(.03)}}
 @keyframes psBattleShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-22deg)}75%{transform:rotate(22deg)}}
 @keyframes psBattleLock{0%{transform:scale(1.25)}100%{transform:scale(.94)}}
@@ -1486,6 +1486,7 @@ body:before{
   </div>
   <div class="hint" id="ballHint">A trusty classic. Every trainer starts somewhere.</div>
   <div class="controls" style="margin-top:14px"><button class="btn outline" id="previewEncounterDex">OPEN POKÉDEX</button><button class="btn primary" id="throwBall">Throw Poké Ball!</button><button class="btn soft" id="leaveEncounter">Maybe later</button></div>
+  <button class="btn primary" id="openCaughtDex" type="button">📖 OPEN YOUR POKÉDEX</button>
   <p class="hint" id="catchMessage" style="margin-top:12px">Give it your best throw, trainer!</p>
  </div>
 </div>
@@ -2152,11 +2153,12 @@ function renderBallInventory(){
 }
 $('ballSelect').addEventListener('change',e=>{data.selectedBall=e.target.value;save();renderBallInventory()});
 const ballPickerTrigger=$('ballPickerTrigger'),ballPickerMenu=$('ballPickerMenu');
-ballPickerTrigger?.addEventListener('click',()=>{const open=ballPickerMenu.hidden;ballPickerMenu.hidden=!open;ballPickerTrigger.setAttribute('aria-expanded',String(open));});
+ballPickerTrigger?.addEventListener('click',()=>{const open=ballPickerMenu.hidden;if(open){const r=ballPickerTrigger.getBoundingClientRect(),menuH=Math.min(220,window.innerHeight*.45),spaceBelow=window.innerHeight-r.bottom;const top=spaceBelow>=Math.min(menuH,176)?r.bottom+5:Math.max(8,r.top-menuH-5);ballPickerMenu.style.setProperty('--ball-menu-left',Math.max(8,Math.min(r.left,window.innerWidth-r.width-8))+'px');ballPickerMenu.style.setProperty('--ball-menu-top',top+'px');ballPickerMenu.style.setProperty('--ball-menu-width',r.width+'px');}ballPickerMenu.hidden=!open;ballPickerTrigger.setAttribute('aria-expanded',String(open));});
+window.addEventListener('resize',()=>{if(ballPickerMenu&&!ballPickerMenu.hidden)ballPickerTrigger?.click();});
 ballPickerMenu?.addEventListener('click',e=>{const option=e.target.closest('.ball-option');if(!option||option.disabled)return;$('ballSelect').value=option.dataset.ball;$('ballSelect').dispatchEvent(new Event('change',{bubbles:true}));ballPickerMenu.hidden=true;ballPickerTrigger?.setAttribute('aria-expanded','false');});
 document.addEventListener('click',e=>{if(!e.target.closest('#ballPicker')){if(ballPickerMenu)ballPickerMenu.hidden=true;ballPickerTrigger?.setAttribute('aria-expanded','false');}});
 function showEncounter(p){
- if(!p)return;
+ if(!p)return;encounterOverlay.classList.remove('caught-ready');$('openCaughtDex').style.display='none';
  resetCatchAnimation();
  $('wildImage').src=ART(p.id);$('wildImage').alt=p.name;
  $('wildName').textContent=p.name;$('wildMeta').textContent=(p.types?.join(' / ')||'Unknown type')+' · '+p.region;
@@ -2190,7 +2192,7 @@ $('throwBall').addEventListener('click',async()=>{
  await runMotion(ball,[
   {bottom:'-58px',opacity:0,transform:'translateY(28px) scale(.55) rotate(0deg)'},
   {offset:.18,opacity:1},
-  {bottom:'78px',opacity:1,transform:'translateY(0) scale(.9) rotate(540deg)'}
+  {bottom:'78px',opacity:1,transform:'translateY(0) scale(.9) rotate(360deg)'}
  ],{duration:680,easing:'cubic-bezier(.18,.72,.25,1)'});
  ball.style.opacity='0';ball.style.bottom='78px';ball.style.transform='scale(.9)';
  flash.classList.add('show');
@@ -2217,7 +2219,7 @@ $('throwBall').addEventListener('click',async()=>{
   data.pendingEncounter=null;save();
   $('catchMessage').textContent='✨ GOTCHA! '+p.name+' was caught! ✨';
   stage.classList.add('teammate-caught');ball.style.opacity='1';ball.style.display='block';ball.style.bottom='18px';ball.style.left='calc(50% - 19px)';
-  leave.textContent='Close';btn.textContent='CAUGHT!';btn.disabled=true;
+  leave.textContent='Close';btn.textContent='CAUGHT!';btn.disabled=true;encounterOverlay.classList.add('caught-ready');$('openCaughtDex').style.display='inline-flex';
   $('encounterTitle').textContent='A new teammate!';$('encounterContext').textContent=already?'You met '+p.name+' again.':p.name+' has joined your collection.';
   await runMotion(ball,[{transform:'scale(.92)'},{transform:'scale(1.12)'},{transform:'scale(.92)'}],{duration:500});
   toast(already?p.name+' — another lovely encounter!':p.name+' was added to your Pokédex!');renderDexCount();
@@ -2231,7 +2233,7 @@ $('throwBall').addEventListener('click',async()=>{
  }
  leave.disabled=false;catchAnimationRunning=false;
 });
-$('leaveEncounter').addEventListener('click',()=>{encounterOverlay.classList.remove('open');$('leaveEncounter').textContent='Maybe later';$('throwBall').textContent='Throw Poké Ball!';$('throwBall').disabled=false;$('encounterTitle').textContent='A wild Pokémon appeared!';$('encounterContext').textContent='Your study adventure attracted a visitor.'});
+$('leaveEncounter').addEventListener('click',()=>{encounterOverlay.classList.remove('open','caught-ready');$('openCaughtDex').style.display='none';$('leaveEncounter').textContent='Maybe later';$('throwBall').textContent='Throw Poké Ball!';$('throwBall').disabled=false;$('encounterTitle').textContent='A wild Pokémon appeared!';$('encounterContext').textContent='Your study adventure attracted a visitor.'});
 $('closeEncounterTop')?.addEventListener('click',()=>$('leaveEncounter').click());
 function renderDexCount(){$('dexCount').textContent=data.caught.length+' / '+DEX_MAX}
 async function openDex(){
@@ -2462,6 +2464,7 @@ function playDexSound(){
  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C();[660,880,1175].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,c.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.035,c.currentTime+i*.09+.015);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+i*.09+.11);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*.09);o.stop(c.currentTime+i*.09+.12)});setTimeout(()=>c.close(),650)}catch{}
 }
 $('previewEncounterDex').addEventListener('click',()=>{const p=data.pendingEncounter;if(!p)return;openDexDetail({id:p.id,name:p.name,region:p.region});});
+$('openCaughtDex')?.addEventListener('click',async()=>{encounterOverlay.classList.remove('open','caught-ready');$('openCaughtDex').style.display='none';await openDex();});
 $('closeDexDetail').addEventListener('click',()=>$('dexDetail').classList.remove('open'));
 function moveDexSelection(step){
  if(!currentDexSpecies||!nationalDex.length)return;
@@ -2611,11 +2614,11 @@ async function battleCaptureCinematic(mon,success){
  overlay.innerHTML=`<section class="battle-capture-card"><div class="ps-choice-eyebrow">VICTORY REWARD</div><h2>${success?'A new teammate!':'Almost had it!'}</h2><div class="battle-capture-stage"><img class="battle-capture-pokemon" src="${ART(mon.id)}" alt="${mon.name}"><div class="battle-capture-ball" aria-label="Poké Ball"><i></i></div><div class="battle-capture-sparkle">✦</div></div><p class="battle-capture-result">The Poké Ball is flying…</p></section>`;
  document.body.append(overlay);const stage=overlay.querySelector('.battle-capture-stage'),pokemon=overlay.querySelector('.battle-capture-pokemon'),ball=overlay.querySelector('.battle-capture-ball'),result=overlay.querySelector('.battle-capture-result'),title=overlay.querySelector('h2');
  await wait(180);
- await runMotion(ball,[{opacity:0,transform:'translateY(70px) scale(.5) rotate(0)'},{offset:.18,opacity:1},{opacity:1,transform:'translateY(-75px) scale(.9) rotate(540deg)'}],{duration:700,easing:'cubic-bezier(.18,.72,.25,1)'});
+ await runMotion(ball,[{opacity:0,transform:'translateY(70px) scale(.5) rotate(0)'},{offset:.18,opacity:1},{opacity:1,transform:'translateY(-75px) scale(.9) rotate(360deg)'}],{duration:700,easing:'cubic-bezier(.18,.72,.25,1)'});
  result.textContent='A beam of light pulls '+mon.name+' inside!';
  await runMotion(pokemon,[{opacity:1,transform:'scale(1)'},{offset:.5,opacity:.75,transform:'scale(.35)'},{opacity:0,transform:'scale(.03)'}],{duration:700,easing:'ease-in'});pokemon.style.opacity='0';
  await runMotion(ball,[{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:400});
- if(success){result.textContent='The Poké Ball is shaking…';for(let i=0;i<3;i++)await runMotion(ball,[{transform:'rotate(0)'},{transform:'translateX(-9px) rotate(-20deg)'},{transform:'translateX(9px) rotate(20deg)'},{transform:'translateX(0) rotate(0)'}],{duration:520});title.textContent='GOTCHA!';result.textContent=mon.name+' was caught and joined your team!';stage.classList.add('battle-capture-success');await wait(1700);}
+ if(success){result.textContent='The Poké Ball is shaking…';for(let i=0;i<3;i++)await runMotion(ball,[{transform:'rotate(0)'},{transform:'translateX(-9px) rotate(-20deg)'},{transform:'translateX(9px) rotate(20deg)'},{transform:'translateX(0) rotate(0)'}],{duration:520});title.textContent='GOTCHA!';result.textContent=mon.name+' was caught and joined your team!';stage.classList.add('battle-capture-success');const dexBtn=document.createElement('button');dexBtn.className='btn primary';dexBtn.type='button';dexBtn.textContent='📖 OPEN YOUR POKÉDEX';dexBtn.style.marginTop='12px';overlay.querySelector('.battle-capture-card').append(dexBtn);dexBtn.addEventListener('click',async()=>{overlay.remove();await openDex();});await wait(1700);}
  else{result.textContent=mon.name+' is trying to break free…';await runMotion(ball,[{transform:'scale(1)',opacity:1},{transform:'scale(1.5)',opacity:0}],{duration:380});await runMotion(pokemon,[{opacity:0,transform:'scale(.05)'},{opacity:1,transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:700,easing:'ease-out'});title.textContent='It broke free!';result.textContent=mon.name+' escaped the Poké Ball. Keep training, trainer!';await wait(1500);}
  overlay.classList.add('battle-capture-fade');await wait(350);overlay.remove();
 }
@@ -3607,4 +3610,13 @@ body{background:radial-gradient(ellipse at 10% 12%,#fffaf0 0 20%,transparent 55%
 <style>
 .stone-progress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}.stone-progress-card{background:#fff;border:1px solid #e6d9c7;border-radius:13px;padding:12px;display:grid;gap:7px}.stone-progress-card strong{font-size:12px;color:#765c45}.stone-progress-card>b{font-size:16px;color:#9a7448}.stone-progress-card small{font-size:10px;line-height:1.4;color:#8a7b6c}.stone-progress-track{height:7px;border-radius:99px;background:#eee5d9;overflow:hidden}.stone-progress-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9a34f,#f0cf83);border-radius:99px;transition:width .35s ease}.item-bag-icon{background:radial-gradient(circle at 50% 42%,#fff 0%,#fff9eb 55%,#ead9bb 100%);border-color:#e3d1b2}.item-bag-icon img{width:100%;height:100%;object-fit:contain;image-rendering:auto;padding:3px;animation:itemFloat 3s ease-in-out infinite}.item-bag-card.has-item .item-bag-icon{box-shadow:0 0 0 2px #f0dfbd,0 0 18px #e9c77a99}.item-bag-card.has-item .item-bag-icon img{filter:drop-shadow(0 0 6px #e7bd66)}@media(max-width:560px){.stone-progress-grid{grid-template-columns:1fr}}
 .item-bag-panel{text-align:left;width:min(820px,100%)}.item-bag-panel h1{text-align:center}.item-bag-panel>.hint{text-align:center}.item-bag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0}.item-bag-card{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #e9e1ef;border-radius:15px;background:#fff;min-width:0}.item-bag-card.has-item{border-color:#d7c3e8;background:linear-gradient(120deg,#fff,#f5efff)}.item-bag-icon{width:54px;height:54px;border-radius:15px;background:radial-gradient(circle at 50% 38%,#fff 0%,#f7f0ff 48%,#e6d9f4 100%);display:grid;place-items:center;flex:none;position:relative;overflow:hidden;border:1px solid #e2d2ef;box-shadow:inset 0 1px 5px #fff,0 3px 9px #8f70a522}.item-bag-icon:before{content:'';position:absolute;inset:-35%;background:linear-gradient(115deg,transparent 35%,#fff9 48%,transparent 61%);transform:translateX(-75%) rotate(12deg);animation:itemShimmer 3.6s ease-in-out infinite}.item-art-missing:after{content:'';width:25px;height:31px;border-radius:45% 45% 38% 38%;background:linear-gradient(135deg,#fff,#b9a0dc 45%,#7653aa);clip-path:polygon(50% 0,88% 28%,78% 83%,50% 100%,20% 82%,12% 28%);box-shadow:0 0 12px #c5a1e8}.item-bag-icon img{position:relative;z-index:1;width:42px;height:42px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 2px #60466b33);animation:itemFloat 3s ease-in-out infinite}.item-bag-card.has-item .item-bag-icon{background:radial-gradient(circle,#fff 0%,#f9edff 50%,#e7d1f7 100%);box-shadow:0 0 0 2px #ead8f5,0 0 16px #caa8e788}.item-bag-card.has-item .item-bag-icon img{filter:drop-shadow(0 0 5px #b98be8)}@keyframes itemShimmer{0%,55%{transform:translateX(-85%) rotate(12deg)}100%{transform:translateX(85%) rotate(12deg)}}@keyframes itemFloat{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px)}}.item-bag-copy{display:grid;gap:3px;min-width:0}.item-bag-copy strong{font-size:13px;color:#574967}.item-bag-copy small{font-size:10px;color:#9c8ba5}.item-bag-count{margin-left:auto;white-space:nowrap;color:#8664a0;font-size:14px}.item-earning-guide{border-top:1px solid #eadfed;padding-top:14px;color:#695a70}.item-earning-guide h3{font-size:13px;letter-spacing:1px;color:#9d6b91}.item-earning-guide p{font-size:12px;line-height:1.55}.evolution-guide-list{display:grid;gap:8px;margin:10px 0}.evolution-guide-row{display:flex;flex-direction:column;gap:4px;background:#f5faf8;border:1px solid #d9e9e2;border-radius:12px;padding:10px 12px}.evolution-guide-row b{font-size:13px;color:#234e68}.evolution-guide-row span{font-size:12px;color:#52766d;text-transform:capitalize}.evolution-guide-list+.hint{line-height:1.5}@media(max-width:560px){.item-bag-grid{grid-template-columns:1fr}.item-bag-panel{padding:16px}}
+</style>
+
+<style id="v63-ball-menu-and-capture-followup">
+/* Ball menu is viewport-positioned so all four ball types remain reachable in short panels. */
+#encounterOverlay .ball-picker-menu{position:fixed!important;left:var(--ball-menu-left,auto)!important;top:var(--ball-menu-top,auto)!important;right:auto!important;width:var(--ball-menu-width,260px)!important;max-height:min(220px,45vh)!important;overflow-y:auto!important;overscroll-behavior:contain!important;z-index:100500!important;scrollbar-width:thin}
+#encounterOverlay .ball-picker-menu[hidden]{display:none!important}
+#encounterOverlay .ball-option{min-height:42px!important}
+#encounterOverlay #openCaughtDex{display:none;margin:9px auto 0;min-width:190px}
+#encounterOverlay.caught-ready #openCaughtDex{display:inline-flex}
 </style>

@@ -1486,7 +1486,6 @@ body:before{
   </div>
   <div class="hint" id="ballHint">A trusty classic. Every trainer starts somewhere.</div>
   <div class="controls" style="margin-top:14px"><button class="btn outline" id="previewEncounterDex">OPEN POKÉDEX</button><button class="btn primary" id="throwBall">Throw Poké Ball!</button><button class="btn soft" id="leaveEncounter">Maybe later</button></div>
-  <button class="btn primary" id="openCaughtDex" type="button">📖 OPEN YOUR POKÉDEX</button>
   <p class="hint" id="catchMessage" style="margin-top:12px">Give it your best throw, trainer!</p>
  </div>
 </div>
@@ -2158,7 +2157,7 @@ window.addEventListener('resize',()=>{if(ballPickerMenu&&!ballPickerMenu.hidden)
 ballPickerMenu?.addEventListener('click',e=>{const option=e.target.closest('.ball-option');if(!option||option.disabled)return;$('ballSelect').value=option.dataset.ball;$('ballSelect').dispatchEvent(new Event('change',{bubbles:true}));ballPickerMenu.hidden=true;ballPickerTrigger?.setAttribute('aria-expanded','false');});
 document.addEventListener('click',e=>{if(!e.target.closest('#ballPicker')){if(ballPickerMenu)ballPickerMenu.hidden=true;ballPickerTrigger?.setAttribute('aria-expanded','false');}});
 function showEncounter(p){
- if(!p)return;encounterOverlay.classList.remove('caught-ready');$('openCaughtDex').style.display='none';
+ if(!p)return;encounterOverlay.classList.remove('caught-ready');
  resetCatchAnimation();
  $('wildImage').src=ART(p.id);$('wildImage').alt=p.name;
  $('wildName').textContent=p.name;$('wildMeta').textContent=(p.types?.join(' / ')||'Unknown type')+' · '+p.region;
@@ -2219,7 +2218,7 @@ $('throwBall').addEventListener('click',async()=>{
   data.pendingEncounter=null;save();
   $('catchMessage').textContent='✨ GOTCHA! '+p.name+' was caught! ✨';
   stage.classList.add('teammate-caught');ball.style.opacity='1';ball.style.display='block';ball.style.bottom='18px';ball.style.left='calc(50% - 19px)';
-  leave.textContent='Close';btn.textContent='CAUGHT!';btn.disabled=true;encounterOverlay.classList.add('caught-ready');$('openCaughtDex').style.display='inline-flex';
+  leave.textContent='Close';btn.textContent='CAUGHT!';btn.disabled=true;encounterOverlay.classList.add('caught-ready');$('previewEncounterDex').textContent='OPEN POKÉDEX';$('previewEncounterDex').classList.add('caught-dex-action');
   $('encounterTitle').textContent='A new teammate!';$('encounterContext').textContent=already?'You met '+p.name+' again.':p.name+' has joined your collection.';
   await runMotion(ball,[{transform:'scale(.92)'},{transform:'scale(1.12)'},{transform:'scale(.92)'}],{duration:500});
   toast(already?p.name+' — another lovely encounter!':p.name+' was added to your Pokédex!');renderDexCount();
@@ -2233,7 +2232,7 @@ $('throwBall').addEventListener('click',async()=>{
  }
  leave.disabled=false;catchAnimationRunning=false;
 });
-$('leaveEncounter').addEventListener('click',()=>{encounterOverlay.classList.remove('open','caught-ready');$('openCaughtDex').style.display='none';$('leaveEncounter').textContent='Maybe later';$('throwBall').textContent='Throw Poké Ball!';$('throwBall').disabled=false;$('encounterTitle').textContent='A wild Pokémon appeared!';$('encounterContext').textContent='Your study adventure attracted a visitor.'});
+$('leaveEncounter').addEventListener('click',()=>{encounterOverlay.classList.remove('open','caught-ready');$('previewEncounterDex').textContent='OPEN POKÉDEX';$('previewEncounterDex').classList.remove('caught-dex-action');$('leaveEncounter').textContent='Maybe later';$('throwBall').textContent='Throw Poké Ball!';$('throwBall').disabled=false;$('encounterTitle').textContent='A wild Pokémon appeared!';$('encounterContext').textContent='Your study adventure attracted a visitor.'});
 $('closeEncounterTop')?.addEventListener('click',()=>$('leaveEncounter').click());
 function renderDexCount(){$('dexCount').textContent=data.caught.length+' / '+DEX_MAX}
 async function openDex(){
@@ -2463,8 +2462,7 @@ async function openDexDetail(species){
 function playDexSound(){
  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C();[660,880,1175].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,c.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.035,c.currentTime+i*.09+.015);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+i*.09+.11);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*.09);o.stop(c.currentTime+i*.09+.12)});setTimeout(()=>c.close(),650)}catch{}
 }
-$('previewEncounterDex').addEventListener('click',()=>{const p=data.pendingEncounter;if(!p)return;openDexDetail({id:p.id,name:p.name,region:p.region});});
-$('openCaughtDex')?.addEventListener('click',async()=>{encounterOverlay.classList.remove('open','caught-ready');$('openCaughtDex').style.display='none';await openDex();});
+$('previewEncounterDex').addEventListener('click',async()=>{if(encounterOverlay.classList.contains('caught-ready')){encounterOverlay.classList.remove('open','caught-ready');await openDex();return;}const p=data.pendingEncounter;if(!p)return;openDexDetail({id:p.id,name:p.name,region:p.region});});
 $('closeDexDetail').addEventListener('click',()=>$('dexDetail').classList.remove('open'));
 function moveDexSelection(step){
  if(!currentDexSpecies||!nationalDex.length)return;
@@ -3617,6 +3615,4 @@ body{background:radial-gradient(ellipse at 10% 12%,#fffaf0 0 20%,transparent 55%
 #encounterOverlay .ball-picker-menu{position:fixed!important;left:var(--ball-menu-left,auto)!important;top:var(--ball-menu-top,auto)!important;right:auto!important;width:var(--ball-menu-width,260px)!important;max-height:min(220px,45vh)!important;overflow-y:auto!important;overscroll-behavior:contain!important;z-index:100500!important;scrollbar-width:thin}
 #encounterOverlay .ball-picker-menu[hidden]{display:none!important}
 #encounterOverlay .ball-option{min-height:42px!important}
-#encounterOverlay #openCaughtDex{display:none;margin:9px auto 0;min-width:190px}
-#encounterOverlay.caught-ready #openCaughtDex{display:inline-flex}
 </style>

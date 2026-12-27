@@ -1362,6 +1362,10 @@ body:before{
 #encounterOverlay .wild-stage:before{z-index:0!important}
 #encounterOverlay .wild-stage .wild-stars{z-index:2!important;pointer-events:none!important}
 </style>
+<style id="v59-clean-capture-and-private-backup">
+/* Once the catch resolves, never leave the animated Poké Ball covering the new teammate artwork. */
+#wildStage.teammate-caught #throwBallSprite{display:none!important;opacity:0!important;animation:none!important}
+</style>
 </head>
 <body>
 <button class="help-menu-trigger" id="helpMenuTrigger" type="button" aria-expanded="false" aria-controls="trainerGuide">☰ <span>TRAINER GUIDE</span></button>
@@ -2113,7 +2117,7 @@ let catchAnimationRunning=false;
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function resetCatchAnimation(){
  const ball=$('throwBallSprite'),stage=$('wildStage'),flash=$('captureFlash');
- ball.className='throw-ball';stage.classList.remove('captured','break-free');flash.classList.remove('show');
+ ball.className='throw-ball';stage.classList.remove('captured','break-free','teammate-caught');flash.classList.remove('show');
  $('wildImage').style.opacity='1';
 }
 $('throwBall').addEventListener('click',async()=>{
@@ -2142,6 +2146,7 @@ $('throwBall').addEventListener('click',async()=>{
   const already=data.caught.includes(p.id);data.caught=Array.from(new Set([...data.caught,p.id]));if(Number(data.starterRosterId)===Number(p.id)){data.starterCaughtIds??=[];data.starterCaughtIds=Array.from(new Set([...data.starterCaughtIds,Number(p.id)]));}
   data.pendingEncounter=null;save();
   $('catchMessage').textContent='✨ GOTCHA! '+p.name+' was caught! ✨';
+  stage.classList.add('teammate-caught');ball.className='throw-ball';
   leave.textContent='Close';btn.textContent='CAUGHT!';btn.disabled=true;
   $('encounterTitle').textContent='A new teammate!';
   $('encounterContext').textContent=already?'You met '+p.name+' again.':p.name+' has joined your collection.';
@@ -2275,7 +2280,10 @@ async function restoreMissingSession(){
  const approved=await manualRecoveryConfirm({subject,minutes,dateValue,partnerName,completed});if(!approved)return;
  try{
   const before={app:'PokeStudy',version:2,exportedAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(data))};
-  const blob=new Blob([JSON.stringify(before,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pokestudy-before-manual-recovery-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+  // Keep a private, timestamped pre-recovery snapshot in this browser. Do not trigger a file download or Save As dialog.
+  const recoveryBackupKey='pokestudy_recovery_backup_'+Date.now();
+  try{localStorage.setItem(recoveryBackupKey,JSON.stringify(before));}
+  catch(storageError){throw new Error('There is not enough browser storage to create a safety snapshot. Export a backup from the Adventure Log, then try again.');}
   const stamp=new Date(dateValue+'T12:00:00').toISOString();
   data.sessions=Array.isArray(data.sessions)?data.sessions:[];data.xp=Math.max(0,Number(data.xp)||0);data.pokemonXP??={};data.evolutionItems??={};data.ballInventory??={poke:Number(data.balls)||0,great:0,ultra:0,master:0};
   const session={subject,minutes,xp:minutes,date:stamp,partnerId,activityType:'study',completed,manuallyAdded:true,recoveryClaimId:'manual-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10),recoverySource:'user-reported-missing-session'};
@@ -2292,7 +2300,7 @@ async function restoreMissingSession(){
   save();render();if(typeof renderItemBag==='function')renderItemBag();if(typeof renderOwnedPokemonPanel==='function')renderOwnedPokemonPanel();
   if(minutes>=45)createGuaranteedEncounter(subject,minutes);else if(minutes>=25&&Math.random()<0.35)createEncounter(subject,minutes);
   const earned=[];earned.push('Trainer XP +'+minutes);earned.push(partnerName+' XP +'+minutes);earned.push('Poké Ball +1');if(earnedBattles)earned.push('Battle credit +'+earnedBattles);earned.push('Battle remainder '+data.battleMinuteRemainder+'/45 min');if(completed&&minutes>=60)earned.push('Evolution progress +'+minutes+' min');if(completed)earned.push('Friendship Bank updated');
-  status.innerHTML='<p><b>Session restored and marked MANUALLY ADDED.</b></p><p>'+earned.join(' · ')+'</p><p class="recovery-note">This entry is user-reported, not timer-verified. A backup was downloaded before recovery.</p>';status.hidden=false;
+  status.innerHTML='<p><b>Session restored and marked MANUALLY ADDED.</b></p><p>'+earned.join(' · ')+'</p><p class="recovery-note">This entry is user-reported, not timer-verified. A private safety snapshot was saved in this browser before recovery.</p>';status.hidden=false;
   toast('Missing session restored and labelled MANUALLY ADDED.');
  }catch(err){console.error(err);toast('Could not restore the session. Please keep your backup and try again.');}
 }

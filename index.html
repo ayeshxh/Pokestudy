@@ -1398,21 +1398,30 @@ body:before{
 </div>
 <div class="starter-overlay" id="encounterOverlay" role="dialog" aria-modal="true" aria-labelledby="encounterTitle">
  <div class="starter-panel encounter-panel">
+  <button class="encounter-close" id="closeEncounterTop" type="button" aria-label="Close encounter">✕</button>
   <div class="eyebrow">A LITTLE SURPRISE AFTER YOUR STUDY SESSION</div>
   <h1 id="encounterTitle" style="color:#ad6792;margin:8px 0 5px">A wild Pokémon appeared!</h1>
   <p class="hint" id="encounterContext">Your study adventure attracted a visitor.</p>
   <div class="wild-stage" id="wildStage"><img id="wildImage" alt="Wild Pokémon" src=""><div class="wild-stars">✦　✧　✦</div><div class="throw-ball" id="throwBallSprite" aria-hidden="true"><span></span></div><div class="capture-flash" id="captureFlash" aria-hidden="true">✨</div></div>
-  <div class="wild-name" id="wildName">Eevee</div><div class="hint" id="wildMeta">Normal type · Kanto</div>\n  <button class="btn outline tiny" id="previewWildDex" type="button">ⓘ Preview in Pokédex</button>
-  <div class="difficulty-row"><span id="difficultyLabel">Catch difficulty: Easy</span><span id="rarityLabel">Common</span></div>
+  <div class="wild-name" id="wildName">Eevee</div><div class="hint" id="wildMeta">Normal type · Kanto</div>\n  <div class="difficulty-row"><span id="difficultyLabel">Catch difficulty: Easy</span><span id="rarityLabel">Common</span></div>
   <div class="ball-count" id="ballCount">🔴 Poké Balls: 5</div>
   <div style="display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;margin:12px auto 2px">
    <label for="ballSelect" class="hint">Choose your ball</label>
-   <select id="ballSelect" class="ball-select" aria-label="Choose a Poké Ball">
+   <div class="ball-picker" id="ballPicker">
+    <button class="ball-picker-trigger" id="ballPickerTrigger" type="button" aria-haspopup="listbox" aria-expanded="false">🔴 Poké Ball <span class="picker-count" id="ballPickerCount">(6)</span><span class="picker-chevron">⌄</span></button>
+    <div class="ball-picker-menu" id="ballPickerMenu" role="listbox" aria-label="Choose a Poké Ball" hidden>
+     <button type="button" class="ball-option" data-ball="poke" role="option">🔴 Poké Ball <span></span></button>
+     <button type="button" class="ball-option" data-ball="great" role="option">🔵 Great Ball <span></span></button>
+     <button type="button" class="ball-option" data-ball="ultra" role="option">🟡 Ultra Ball <span></span></button>
+     <button type="button" class="ball-option" data-ball="master" role="option">🟣 Master Ball <span></span></button>
+    </div>
+   </div>
+   <select id="ballSelect" class="ball-select" aria-label="Choose a Poké Ball" tabindex="-1" aria-hidden="true">
     <option value="poke">Poké Ball</option><option value="great">Great Ball</option><option value="ultra">Ultra Ball</option><option value="master">Master Ball</option>
    </select>
   </div>
   <div class="hint" id="ballHint">A trusty classic. Every trainer starts somewhere.</div>
-  <div class="controls" style="margin-top:14px"><button class="btn outline" id="previewEncounterDex">🔎 Inspect Pokémon</button><button class="btn primary" id="throwBall">Throw Poké Ball!</button><button class="btn soft" id="leaveEncounter">Maybe later</button></div>
+  <div class="controls" style="margin-top:14px"><button class="btn outline" id="previewEncounterDex">OPEN POKÉDEX</button><button class="btn primary" id="throwBall">Throw Poké Ball!</button><button class="btn soft" id="leaveEncounter">Maybe later</button></div>
   <p class="hint" id="catchMessage" style="margin-top:12px">Give it your best throw, trainer!</p>
  </div>
 </div>
@@ -2073,8 +2082,15 @@ function renderBallInventory(){
  select.value=data.selectedBall;
  const b=BALLS[data.selectedBall]||BALLS.poke;$('ballHint').textContent=b.desc;
  const count=inv[data.selectedBall]||0;$('throwBall').disabled=count<1;$('throwBall').textContent=count?'Throw '+b.name+'!':'No '+b.name+'s left';
+ const pickerTrigger=$('ballPickerTrigger'),pickerCount=$('ballPickerCount');
+ if(pickerTrigger){pickerTrigger.firstChild.textContent=b.emoji+' '+b.name+' ';if(pickerCount)pickerCount.textContent='('+(inv[data.selectedBall]||0)+')';}
+ document.querySelectorAll('.ball-option').forEach(option=>{const key=option.dataset.ball,n=inv[key]||0;const countSpan=option.querySelector('span');if(countSpan)countSpan.textContent='('+n+')';option.disabled=n<1;option.setAttribute('aria-selected',String(key===data.selectedBall));option.classList.toggle('selected',key===data.selectedBall)});
 }
 $('ballSelect').addEventListener('change',e=>{data.selectedBall=e.target.value;save();renderBallInventory()});
+const ballPickerTrigger=$('ballPickerTrigger'),ballPickerMenu=$('ballPickerMenu');
+ballPickerTrigger?.addEventListener('click',()=>{const open=ballPickerMenu.hidden;ballPickerMenu.hidden=!open;ballPickerTrigger.setAttribute('aria-expanded',String(open));});
+ballPickerMenu?.addEventListener('click',e=>{const option=e.target.closest('.ball-option');if(!option||option.disabled)return;$('ballSelect').value=option.dataset.ball;$('ballSelect').dispatchEvent(new Event('change',{bubbles:true}));ballPickerMenu.hidden=true;ballPickerTrigger?.setAttribute('aria-expanded','false');});
+document.addEventListener('click',e=>{if(!e.target.closest('#ballPicker')){if(ballPickerMenu)ballPickerMenu.hidden=true;ballPickerTrigger?.setAttribute('aria-expanded','false');}});
 function showEncounter(p){
  if(!p)return;
  resetCatchAnimation();
@@ -2134,6 +2150,7 @@ $('throwBall').addEventListener('click',async()=>{
  leave.disabled=false;catchAnimationRunning=false;
 });
 $('leaveEncounter').addEventListener('click',()=>{encounterOverlay.classList.remove('open');$('leaveEncounter').textContent='Maybe later';$('throwBall').textContent='Throw Poké Ball!';$('throwBall').disabled=false;$('encounterTitle').textContent='A wild Pokémon appeared!';$('encounterContext').textContent='Your study adventure attracted a visitor.'});
+$('closeEncounterTop')?.addEventListener('click',()=>$('leaveEncounter').click());
 function renderDexCount(){$('dexCount').textContent=data.caught.length+' / '+DEX_MAX}
 async function openDex(){
  const device=document.querySelector('.dex-device');if(device){device.classList.remove('dex-opening');void device.offsetWidth;device.classList.add('dex-opening');}
@@ -2213,6 +2230,25 @@ function applyRecovery(plan){
 }
 $('scanRecovery')?.addEventListener('click',scanRecovery);
 
+// PokéStudy-styled confirmation for manually reported sessions (never use the browser's native confirm dialog).
+function manualRecoveryConfirm({subject,minutes,dateValue,partnerName,completed}){
+ return new Promise(resolve=>{
+  const safe=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const overlay=document.createElement('div');overlay.className='ps-choice-overlay ps-recovery-confirm-overlay';
+  overlay.innerHTML=`<section class="ps-choice-panel ps-recovery-confirm-panel" role="dialog" aria-modal="true" aria-labelledby="manualRecoveryTitle"><div class="ps-choice-eyebrow">TRAINER RECOVERY CENTRE</div><h2 id="manualRecoveryTitle">Restore this missing session?</h2><p class="ps-choice-description">Check the details before adding it to your Adventure Log.</p><div class="ps-recovery-summary"><div><span>SUBJECT</span><strong>${safe(subject)}</strong></div><div><span>FOCUS TIME</span><strong>${minutes} minutes</strong></div><div><span>STUDY PARTNER</span><strong>${safe(partnerName)}</strong></div><div><span>SESSION DATE</span><strong>${safe(dateValue)}</strong></div><div><span>TIMER STATUS</span><strong>${completed?'Completed':'Not completed'}</strong></div></div><div class="ps-recovery-notice"><strong>MANUALLY ADDED</strong><p>This session is being reported by you because it is missing from the save. PokéStudy cannot independently verify it. Its eligible rewards will be restored and the entry will be marked in your log.</p></div><div class="ps-choice-actions"><button class="ps-choice-cancel" type="button">GO BACK</button><button class="ps-choice-confirm" type="button">CONFIRM RESTORE</button></div></section>`;
+  const finish=value=>{overlay.remove();resolve(value);};
+  overlay.querySelector('.ps-choice-cancel').onclick=()=>finish(false);
+  overlay.querySelector('.ps-choice-confirm').onclick=()=>finish(true);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)finish(false);});
+  const esc=e=>{if(e.key==='Escape'&&overlay.isConnected){document.removeEventListener('keydown',esc);finish(false);}};
+  document.addEventListener('keydown',esc);document.body.append(overlay);overlay.querySelector('.ps-choice-cancel').focus();
+ });
+}
+(function installManualRecoveryConfirmStyles(){if(document.getElementById('psManualRecoveryConfirmStyles'))return;const st=document.createElement('style');st.id='psManualRecoveryConfirmStyles';st.textContent=`
+.ps-recovery-confirm-panel{width:min(560px,100%)}.ps-recovery-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.ps-recovery-summary>div{padding:12px 14px;border:1px solid #e5d4c4;border-radius:14px;background:#fffdf9;min-width:0}.ps-recovery-summary span{display:block;font-size:9px;letter-spacing:1.3px;font-weight:900;color:#a47756;margin-bottom:5px}.ps-recovery-summary strong{display:block;font-size:14px;text-transform:capitalize;overflow-wrap:anywhere}.ps-recovery-notice{padding:13px 15px;border:1px solid #e3c58d;border-radius:15px;background:#fff5df;color:#705638}.ps-recovery-notice>strong{font-size:10px;letter-spacing:1.3px}.ps-recovery-notice p{font-size:12px;line-height:1.5;margin:5px 0 0}.ps-recovery-confirm-panel .ps-choice-actions{flex-wrap:wrap}.ps-recovery-confirm-panel .ps-choice-confirm{background:#8c684e}.ps-recovery-confirm-panel .ps-choice-cancel{background:#e9ddd0}@media(max-width:420px){.ps-recovery-summary{grid-template-columns:1fr 1fr;gap:7px}.ps-recovery-summary>div{padding:10px}}`;
+ document.head.append(st);
+})();
+
 // Missing-session recovery: explicitly user-reported and permanently labelled in the log.
 function initManualSessionRecovery(){
  const partner=$('manualSessionPartner'),date=$('manualSessionDate');if(!partner||partner.dataset.ready)return;
@@ -2220,7 +2256,7 @@ function initManualSessionRecovery(){
  partner.value=String(data.companion||'133');
  const now=new Date(),localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);date.value=localDate;partner.dataset.ready='1';
 }
-function restoreMissingSession(){
+async function restoreMissingSession(){
  const subject=$('manualSessionSubject').value.trim()||'Study';
  const minutes=Math.floor(Number($('manualSessionMinutes').value));
  const dateValue=$('manualSessionDate').value,partnerId=String($('manualSessionPartner').value||'');
@@ -2228,7 +2264,7 @@ function restoreMissingSession(){
  if(!Number.isFinite(minutes)||minutes<1||minutes>300||!dateValue||!partnerId){toast('Please enter a valid date, duration and study partner.');return;}
  if(completed&&minutes<60){/* completion bonus still applies; stone progress follows the original 60-minute minimum */}
  const partnerInfo=POKEMON.find(p=>String(p.id)===partnerId),partnerName=partnerInfo?.name||'Pokémon';
- if(!confirm('Restore '+minutes+' minutes of '+subject+' with '+partnerName+' on '+dateValue+'? This is a manually reported session. PokéStudy cannot independently verify a session that is missing from the save.'))return;
+ const approved=await manualRecoveryConfirm({subject,minutes,dateValue,partnerName,completed});if(!approved)return;
  try{
   const before={app:'PokeStudy',version:2,exportedAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(data))};
   const blob=new Blob([JSON.stringify(before,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pokestudy-before-manual-recovery-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
@@ -3023,6 +3059,41 @@ render();renderTrainerHud();$('clock').textContent=fmt(remaining);const welcomed
 }
 </style>
 
+
+<style id="pokestudy-v56-encounter-timer-cleanup">
+/* Encounter: compact, self-contained, no internal scrolling. */
+#encounterOverlay{padding:12px!important;overflow:hidden!important;place-items:center!important}
+#encounterOverlay .encounter-panel{position:relative;width:min(560px,100%)!important;max-height:calc(100dvh - 24px)!important;overflow:hidden!important;overscroll-behavior:contain;padding:20px clamp(16px,3vw,28px)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+#encounterOverlay .encounter-panel h1{font-size:clamp(20px,3vw,27px)!important;line-height:1.12!important;margin:5px 28px 3px!important}
+#encounterOverlay .encounter-panel>.hint{margin:3px 0!important}
+#encounterOverlay .wild-stage{width:min(300px,62vw)!important;height:clamp(118px,22vh,170px)!important;margin:8px auto 3px!important;flex:0 0 auto}
+#encounterOverlay .wild-stage img{width:auto!important;height:94%!important;max-width:90%!important;max-height:94%!important}
+#encounterOverlay .wild-name{font-size:clamp(21px,3vw,26px)!important;line-height:1.05!important;margin-top:3px}
+#encounterOverlay .difficulty-row{margin:5px auto!important}
+#encounterOverlay .ball-count{margin-top:5px!important;padding:6px 11px!important}
+#encounterOverlay .ball-picker{position:relative;z-index:8;width:min(260px,70vw)}
+#encounterOverlay .ball-picker-trigger{width:100%;min-height:44px;border:1px solid #d8c6ae;border-radius:13px;background:#fffdf7;color:#493b31;padding:9px 13px;font:700 15px/1.2 inherit;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;box-shadow:0 2px 0 #eadfce}
+#encounterOverlay .picker-count{color:#927c68;font-size:13px}
+#encounterOverlay .picker-chevron{margin-left:auto;font-size:18px;color:#8d7866}
+#encounterOverlay .ball-picker-menu{position:absolute;left:0;right:0;top:calc(100% + 5px);padding:5px;background:#fffdf7;border:1px solid #d8c6ae;border-radius:14px;box-shadow:0 12px 30px #493b3128;display:grid;gap:3px;z-index:20}
+#encounterOverlay .ball-picker-menu[hidden]{display:none!important}
+#encounterOverlay .ball-option{border:0;border-radius:9px;background:transparent;color:#493b31;text-align:left;padding:10px 11px;font:600 14px inherit;display:flex;justify-content:space-between;cursor:pointer}
+#encounterOverlay .ball-option.selected{background:#f3e8d7;color:#49352d;font-weight:900}
+#encounterOverlay .ball-option:disabled{opacity:.38;cursor:not-allowed}
+#encounterOverlay #ballSelect{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important}
+#encounterOverlay #ballHint{margin:4px 0 0!important;min-height:15px}
+#encounterOverlay .controls{width:100%;display:grid!important;grid-template-columns:1fr 1.2fr 1fr;gap:8px!important;margin:10px auto 0!important}
+#encounterOverlay .controls .btn{min-width:0!important;min-height:43px!important;padding:9px 8px!important;border-radius:13px!important;font-size:12px!important;white-space:nowrap}
+#encounterOverlay #catchMessage{margin:6px 0 0!important;min-height:15px}
+#encounterOverlay .encounter-close{position:absolute;right:13px;top:12px;width:34px;height:34px;border:1px solid #e4d5c2;border-radius:50%;background:#fffaf1;color:#6e5948;font-size:16px;font-weight:900;cursor:pointer;z-index:5}
+/* Break controls use the same rounded UI font as the timer, not a monospace label. */
+#view-timer .center-terminal .break-setting,.timer-card .break-setting,.break-setting{font-family:inherit!important;font-size:12px!important;font-weight:800!important;letter-spacing:0!important;color:#49352d!important}
+#view-timer .center-terminal .break-setting input,.timer-card .break-setting input,.break-setting input{font-family:inherit!important;font-size:15px!important;font-weight:900!important;line-height:1!important;font-variant-numeric:tabular-nums!important;color:#49352d!important;appearance:textfield!important;-moz-appearance:textfield!important}
+#view-timer .center-terminal .break-setting input::-webkit-inner-spin-button,#view-timer .center-terminal .break-setting input::-webkit-outer-spin-button,.break-setting input::-webkit-inner-spin-button,.break-setting input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+@media(max-height:680px){#encounterOverlay .encounter-panel{padding:12px 16px!important}#encounterOverlay .wild-stage{height:clamp(95px,17vh,125px)!important}#encounterOverlay .controls{margin-top:6px!important}#encounterOverlay .controls .btn{min-height:38px!important}}
+@media(max-width:420px){#encounterOverlay .controls{grid-template-columns:1fr 1fr!important}#encounterOverlay #previewEncounterDex{grid-column:1/-1;grid-row:2}#encounterOverlay #throwBall{grid-column:1;grid-row:1}#encounterOverlay #leaveEncounter{grid-column:2;grid-row:1}}
+</style>
+
 </body></html>
 
 <style id="pokestudy-polish-v2">
@@ -3093,13 +3164,6 @@ render();renderTrainerHud();$('clock').textContent=fmt(remaining);const welcomed
    if(typeof renderBattleRoster==='function')renderBattleRoster();
   }
   const label=$('battleRosterHelp');if(label)label.textContent='Choose up to '+format.value+' caught Pokémon · Choose any team combination';
- });
- $('previewWildDex')?.addEventListener('click',()=>{
-  const p=data.pendingEncounter;if(!p)return;
-  if(typeof openDexDetail==='function'){
-   const entry=(nationalDex||[]).find(x=>x.id===p.id)||{id:p.id,name:p.name,region:p.region};
-   if(typeof openDex==='function')openDex().then(()=>openDexDetail(entry));
-  }
  });
  function cheer(){const el=$('partnerCheer');if(!el)return;const name=data?.companionName||'Your Pokémon';el.textContent=name+': “Let’s do this — one focused session at a time!”';el.hidden=false;}
  $('start')?.addEventListener('click',()=>{if(typeof running!=='undefined'&&running)cheer()});

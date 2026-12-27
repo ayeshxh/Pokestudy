@@ -1373,6 +1373,50 @@ body:before{
 /* Once the catch resolves, never leave the animated Poké Ball covering the new teammate artwork. */
 #wildStage.teammate-caught #throwBallSprite{display:none!important;opacity:0!important;animation:none!important}
 </style>
+
+<style id="v61-capture-animation-overrides">
+/* Wild encounter: keep the ball visible after a successful capture and animate the Pokémon itself. */
+#encounterOverlay #wildStage #throwBallSprite{display:block!important;visibility:visible!important;}
+#encounterOverlay #wildStage.teammate-caught #throwBallSprite{display:block!important;opacity:1!important;visibility:visible!important;}
+#encounterOverlay #wildStage.captured #wildImage{animation:psWildAbsorb .72s cubic-bezier(.2,.75,.25,1) forwards!important;transform-origin:center 58%!important;}
+#encounterOverlay #wildStage.break-free #wildImage{animation:psWildEscape .65s ease-out!important;}
+#encounterOverlay #wildStage #throwBallSprite.fly{animation:psBallFly .62s cubic-bezier(.18,.72,.25,1) forwards!important;}
+#encounterOverlay #wildStage #throwBallSprite.hit{animation:psBallImpact .24s ease-out forwards!important;}
+#encounterOverlay #wildStage #throwBallSprite.contained{display:block!important;opacity:1!important;bottom:16px!important;left:calc(50% - 19px)!important;width:38px!important;height:38px!important;animation:psBallSettle .45s ease-out both!important;}
+#encounterOverlay #wildStage #throwBallSprite.contained.shake{animation:psBallShake .48s ease-in-out 1!important;}
+#encounterOverlay #wildStage #throwBallSprite.returning{animation:psBallReturn .62s ease-in forwards!important;}
+@keyframes psBallFly{0%{bottom:-58px;opacity:0;transform:translateY(30px) scale(.65) rotate(0)}15%{opacity:1}100%{bottom:78px;opacity:1;transform:translateY(0) scale(.9) rotate(540deg)}}
+@keyframes psBallImpact{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes psWildAbsorb{0%{opacity:1;transform:scale(1)}45%{opacity:.9;transform:scale(.55)}100%{opacity:0;transform:scale(.06)}}
+@keyframes psWildEscape{0%,100%{transform:translateX(0) scale(1)}25%,75%{transform:translateX(-12px) scale(1.04)}50%{transform:translateX(12px) scale(1.04)}}
+@keyframes psBallSettle{0%{transform:scale(1.35);box-shadow:0 0 0 12px #fff9}100%{transform:scale(.92);box-shadow:0 3px 8px #54405a55}}
+@keyframes psBallShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-22deg)}40%{transform:rotate(20deg)}60%{transform:rotate(-16deg)}80%{transform:rotate(14deg)}}
+@keyframes psBallReturn{0%{opacity:1;bottom:78px;transform:scale(.95)}100%{opacity:0;bottom:-58px;transform:scale(.5) rotate(-300deg)}}
+/* Battle reward capture scene */
+.battle-capture-stage{isolation:isolate!important;overflow:hidden!important}
+.battle-capture-pokemon{position:relative;z-index:2;transition:opacity .2s;transform-origin:center center}
+.battle-capture-ball{position:absolute;z-index:4;left:calc(50% - 22px);bottom:8px;width:44px;height:44px;border:3px solid #514b60;border-radius:50%;background:linear-gradient(to bottom,#f04c68 0 46%,#514b60 46% 54%,#fff 54% 100%);box-shadow:0 4px 9px #54405a55;opacity:0;transform:translateY(45px) scale(.7);}
+.battle-capture-ball:before{content:"";position:absolute;left:0;right:0;top:17px;height:4px;background:#514b60}
+.battle-capture-ball i{position:absolute;left:14px;top:13px;width:10px;height:10px;border:3px solid #514b60;background:#fff;border-radius:50%;z-index:2}
+.battle-capture-ball.battle-ball-fly{opacity:1;animation:psBattleBallFly .62s ease-out forwards}
+.battle-capture-ball.battle-ball-impact,.battle-capture-ball.battle-ball-grounded{opacity:1;transform:translateY(0) scale(1)}
+.battle-capture-ball.battle-ball-shake{animation:psBattleShake .5s ease-in-out 1}
+.battle-capture-ball.battle-ball-locked{opacity:1;box-shadow:0 0 0 0 #fff0,0 0 22px #f4ce70;animation:psBattleLock .5s ease-out forwards}
+.battle-capture-ball.battle-ball-burst{animation:psBattleBurst .42s ease-out forwards}
+.battle-capture-pokemon.battle-pokemon-absorbed{animation:psBattleAbsorb .62s ease-in forwards}
+.battle-capture-pokemon.battle-pokemon-escape{animation:psBattleEscape .65s ease-out}
+.battle-capture-stage.battle-capture-success:after{content:"✦  ✧  ✦";position:absolute;inset:15px 0 auto;color:#d9a94d;font-size:25px;letter-spacing:14px;animation:psBattleSpark .8s ease-out infinite;z-index:1}
+.battle-capture-overlay.battle-capture-fade{animation:psBattleFade .35s ease forwards}
+@keyframes psBattleBallFly{0%{opacity:0;transform:translateY(65px) scale(.55) rotate(0)}20%{opacity:1}100%{opacity:1;transform:translateY(-82px) scale(.9) rotate(500deg)}}
+@keyframes psBattleAbsorb{0%{opacity:1;transform:scale(1)}55%{opacity:.8;transform:scale(.35)}100%{opacity:0;transform:scale(.03)}}
+@keyframes psBattleShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-22deg)}75%{transform:rotate(22deg)}}
+@keyframes psBattleLock{0%{transform:scale(1.25)}100%{transform:scale(.94)}}
+@keyframes psBattleBurst{0%{transform:scale(1);opacity:1}100%{transform:translateY(-35px) scale(1.45);opacity:0}}
+@keyframes psBattleEscape{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes psBattleSpark{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes psBattleFade{to{opacity:0;transform:scale(.98)}}
+</style>
+
 </head>
 <body>
 <button class="help-menu-trigger" id="helpMenuTrigger" type="button" aria-expanded="false" aria-controls="trainerGuide">☰ <span>TRAINER GUIDE</span></button>
@@ -2544,7 +2588,13 @@ function renderBattleTurn(){
 function typeMult(move,defender){return defender.types.reduce((v,t)=>v*((TYPE_CHART[move.type]||{})[t]??1),1)}
 
 async function battleCaptureCinematic(mon,success){
- const overlay=document.createElement('div');overlay.className='battle-capture-overlay';overlay.innerHTML=`<section class="battle-capture-card"><div class="ps-choice-eyebrow">VICTORY REWARD</div><h2>${success?'A new teammate!':'Almost had it!'}</h2><div class="battle-capture-stage"><img src="${ART(mon.id)}" alt="${mon.name}"><div class="battle-capture-ball">🔴</div></div><p class="battle-capture-result">${success?'The Poké Ball is shaking…':mon.name+' broke free!'}</p></section>`;document.body.append(overlay);const ball=overlay.querySelector('.battle-capture-ball');if(success){for(let i=0;i<3;i++){ball.classList.remove('shake');void ball.offsetWidth;ball.classList.add('shake');await wait(450)}overlay.querySelector('.battle-capture-result').textContent='GOTCHA! '+mon.name+' joined your team!';overlay.querySelector('h2').textContent='You caught '+mon.name+'!';}else{await wait(900);overlay.querySelector('.battle-capture-result').textContent=mon.name+' escaped. Keep training, trainer!';}await wait(1100);overlay.remove();
+ const overlay=document.createElement('div');overlay.className='battle-capture-overlay';
+ overlay.innerHTML=`<section class="battle-capture-card"><div class="ps-choice-eyebrow">VICTORY REWARD</div><h2>${success?'A new teammate!':'Almost had it!'}</h2><div class="battle-capture-stage"><img class="battle-capture-pokemon" src="${ART(mon.id)}" alt="${mon.name}"><div class="battle-capture-ball" aria-label="Poké Ball"><i></i></div><div class="battle-capture-sparkle">✦</div></div><p class="battle-capture-result">The Poké Ball is flying…</p></section>`;
+ document.body.append(overlay);const stage=overlay.querySelector('.battle-capture-stage'),pokemon=overlay.querySelector('.battle-capture-pokemon'),ball=overlay.querySelector('.battle-capture-ball'),result=overlay.querySelector('.battle-capture-result'),title=overlay.querySelector('h2');
+ await wait(120);ball.classList.add('battle-ball-fly');await wait(650);ball.classList.remove('battle-ball-fly');ball.classList.add('battle-ball-impact');pokemon.classList.add('battle-pokemon-absorbed');result.textContent='A beam of light pulls '+mon.name+' inside!';await wait(650);pokemon.style.opacity='0';ball.classList.remove('battle-ball-impact');ball.classList.add('battle-ball-grounded');
+ if(success){result.textContent='The Poké Ball is shaking…';for(let i=0;i<3;i++){ball.classList.remove('battle-ball-shake');void ball.offsetWidth;ball.classList.add('battle-ball-shake');await wait(520)}ball.classList.remove('battle-ball-shake');ball.classList.add('battle-ball-locked');title.textContent='GOTCHA!';result.textContent=mon.name+' was caught and joined your team!';stage.classList.add('battle-capture-success');await wait(1750);}
+ else{result.textContent=mon.name+' is trying to break free…';ball.classList.add('battle-ball-burst');await wait(420);pokemon.style.opacity='1';pokemon.classList.remove('battle-pokemon-absorbed');pokemon.classList.add('battle-pokemon-escape');title.textContent='It broke free!';result.textContent=mon.name+' escaped the Poké Ball. Keep training, trainer!';await wait(1650);}
+ overlay.classList.add('battle-capture-fade');await wait(350);overlay.remove();
 }
 
 async function battleFinish(win){
